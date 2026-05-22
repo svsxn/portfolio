@@ -17,7 +17,7 @@ export default function Intro() {
         </p>
         <p>
           If the project needs clean UI, reliable data flows, and scalable
-          backend logic, send me a message
+          backend logic, send me a message.
         </p>
       </div>
       <div className="bg-background/85 text-muted-foreground mt-8 flex w-fit items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-medium shadow-xl backdrop-blur-md">
@@ -25,11 +25,11 @@ export default function Intro() {
         Available for selected projects
       </div>
       <Separator className="mt-12" />
-      <div className="mt-6 flex items-center gap-16">
+      <div className="mt-6 flex items-center gap-12 sm:gap-16">
         <span className="text-muted-foreground text-xs font-medium uppercase">
           Connect
         </span>
-        <div className="flex gap-10">
+        <div className="flex gap-8 sm:gap-10">
           {Links.map((link) => (
             <div key={link.href}>
               <SocialLink {...link} />

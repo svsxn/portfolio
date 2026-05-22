@@ -11,10 +11,7 @@ type Project = {
 };
 
 type Link = {
-  label: string;
-  value: string;
+  name: string;
   href: string;
-  icon: ForwardRefExoticComponent<
-    Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
-  >;
+  icon: string;
 };

@@ -1,23 +1,24 @@
+import SvgIcon from "@/components/svg-icon";
 import { LucideIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 type Props = {
-  label: string;
-  value: string;
+  name: string;
   href: string;
-  icon: LucideIcon;
+  icon: string;
 };
 
-export default function SocialLink({ label, href, icon: Icon }: Props) {
+export default function SocialLink({ name, href, icon }: Props) {
   return (
     <Link
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="flex items-center gap-2"
+      className="text-muted-foreground hover:text-primary flex items-center gap-2 transition-colors"
     >
-      <Icon className="" aria-hidden="true" size={16} color="var(--primary)" />
-      <span className="text-muted-foreground text-xs">{label}</span>
+      <SvgIcon path={icon} size={14} />
+      <span className="text-xs">{name}</span>
     </Link>
   );
 }
