@@ -14,7 +14,8 @@ type FadeInProps = {
   stagger?: boolean;
   delay?: number;
   scale?: boolean;
-  viewport?: boolean;
+  onScroll?: boolean;
+  amount?: number;
 };
 
 type FadeInItemProps<TElement extends ElementType> = {
@@ -26,7 +27,7 @@ type FadeInItemProps<TElement extends ElementType> = {
 const fadeUpItem: Variants = {
   hidden: {
     opacity: 0,
-    y: 16,
+    y: 18,
   },
   visible: {
     opacity: 1,
@@ -56,17 +57,25 @@ export function FadeIn({
   stagger = false,
   delay = 0,
   scale = false,
-  viewport = false,
+  onScroll = false,
+  amount = 0.2,
 }: FadeInProps) {
   if (scale) {
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.97, y: 18 }}
-        whileInView={viewport ? { opacity: 1, scale: 1, y: 0 } : undefined}
-        animate={!viewport ? { opacity: 1, scale: 1, y: 0 } : undefined}
-        viewport={
-          viewport ? { once: true, margin: "0px 0px -20% 0px" } : undefined
-        }
+        {...(onScroll
+          ? {
+              whileInView: { opacity: 1, scale: 1, y: 0 },
+              viewport: {
+                once: true,
+                amount,
+                margin: "0px 0px -10% 0px",
+              },
+            }
+          : {
+              animate: { opacity: 1, scale: 1, y: 0 },
+            })}
         transition={{
           duration: 0.8,
           ease: [0.22, 1, 0.36, 1],
@@ -82,11 +91,18 @@ export function FadeIn({
   return (
     <motion.div
       initial="hidden"
-      whileInView={viewport ? "visible" : undefined}
-      animate={!viewport ? "visible" : undefined}
-      viewport={
-        viewport ? { once: true, margin: "0px 0px -20% 0px" } : undefined
-      }
+      {...(onScroll
+        ? {
+            whileInView: "visible",
+            viewport: {
+              once: true,
+              amount,
+              margin: "0px 0px -10% 0px",
+            },
+          }
+        : {
+            animate: "visible",
+          })}
       variants={createContainerVariants(stagger, delay)}
       className={className}
     >
