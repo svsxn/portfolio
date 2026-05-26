@@ -1,7 +1,6 @@
 import { Separator } from "@/components/ui/separator";
 import Label from "../label";
-import { Links } from "@/data/contact";
-import SocialLink from "./link";
+import Connect from "./connect";
 
 export default function Intro() {
   return (
@@ -24,19 +23,7 @@ export default function Intro() {
         <span className="bg-primary size-2 rounded-full shadow-[0_0_12px_--alpha(var(--primary)/80%)]" />
         Available for selected projects
       </div>
-      <Separator className="mt-12" />
-      <div className="mt-6 flex items-center gap-12 sm:gap-16">
-        <span className="text-muted-foreground text-xs font-medium uppercase">
-          Connect
-        </span>
-        <div className="flex gap-8 sm:gap-10">
-          {Links.map((link) => (
-            <div key={link.href}>
-              <SocialLink {...link} />
-            </div>
-          ))}
-        </div>
-      </div>
+      <Connect className="hidden sm:block" />
     </div>
   );
 }

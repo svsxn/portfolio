@@ -43,10 +43,10 @@ export default function Form() {
       <Field orientation="horizontal">
         <Button
           size="sm"
-          className="h-11 w-full rounded-md border-none px-5 font-bold transition-all duration-300 hover:-translate-y-0.5 sm:h-10"
+          className="group h-11 w-full rounded-md border-none px-5 font-bold transition-all duration-300 hover:-translate-y-0.5 hover:brightness-115 sm:h-10"
         >
           Send message
-          <SendIcon className="ml-2 size-4" />
+          <SendIcon className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
         </Button>
       </Field>
     </FieldGroup>
