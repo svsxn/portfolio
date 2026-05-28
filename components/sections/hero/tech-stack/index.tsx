@@ -6,7 +6,7 @@ export default function TechStack() {
       <p className="text-foreground/80 text-xs font-bold tracking-[0.24em] uppercase">
         Tech stack
       </p>
-      <ul className="text-muted-foreground mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-3">
+      <ul className="text-muted-foreground mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm">
         {techStack.map((item) => (
           <li
             key={item.name}
