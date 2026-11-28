@@ -1,7 +1,7 @@
 import * as motion from "motion/react-client";
 import Label from "../eyebrow";
-import PrimaryButton from "./cta/primary";
-import SecondaryButton from "./cta/secondary";
+import PrimaryButton from "./actions/primary";
+import SecondaryButton from "./actions/secondary";
 import TechStack from "./tech-stack";
 import {
   createRevealVariants,
@@ -19,7 +19,7 @@ const itemVariants = createRevealVariants({
   ease: "easeOut",
 });
 
-export function HeroContent() {
+export function HeroCopy() {
   return (
     <motion.div
       variants={containerVariants}
@@ -41,22 +41,12 @@ export function HeroContent() {
       </motion.h1>
       <motion.p
         variants={itemVariants}
-        className="mt-6 max-w-xl text-base leading-7 text-foreground/80 sm:mt-8 sm:text-lg sm:leading-8"
+        className="mt-6 max-w-xl text-[15px] leading-relaxed text-foreground/80 sm:mt-8 sm:text-lg sm:leading-8"
       >
         I build full-stack web applications with Next.js and Supabase, focusing
         on polished interfaces, reliable data flows, and maintainable
         architecture.
       </motion.p>
-      <motion.div
-        variants={itemVariants}
-        className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4"
-      >
-        <PrimaryButton />
-        <SecondaryButton />
-      </motion.div>
-      <motion.div variants={itemVariants} className="mt-9 sm:mt-14 lg:mt-16">
-        <TechStack />
-      </motion.div>
     </motion.div>
   );
 }

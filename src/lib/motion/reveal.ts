@@ -8,6 +8,7 @@ type StaggerOptions = {
 type RevealOptions = {
   y?: number;
   duration?: number;
+  delay?: number;
   ease?: "linear" | "easeIn" | "easeOut" | "easeInOut";
 };
 
@@ -29,6 +30,7 @@ export function createStaggerVariants({
 export function createRevealVariants({
   y = 12,
   duration = 0.45,
+  delay = 0,
   ease = "easeOut",
 }: RevealOptions = {}): Variants {
   return {
@@ -41,6 +43,7 @@ export function createRevealVariants({
       y: 0,
       transition: {
         duration,
+        delay,
         ease,
       },
     },
