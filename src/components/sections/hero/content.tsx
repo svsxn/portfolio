@@ -23,17 +23,16 @@ export default function Content() {
         as="p"
         className="mt-6 max-w-xl text-base leading-7 text-foreground/80 sm:mt-8 sm:text-lg sm:leading-8"
       >
-        I turn product requirements and interface designs into performant web
-        applications with clean React architecture, reliable data flows, and
-        scalable Supabase backends.
+        I build full-stack web applications with Next.js and Supabase, from
+        polished interfaces to the data and backend logic behind them.
       </FadeInItem>
       <FadeInItem
         as="p"
         className="mt-4 max-w-xl text-sm leading-7 text-foreground/70 sm:text-base sm:leading-8"
       >
-        Most of my work involves SaaS platforms, dashboards, and real-time
-        product experiences built to stay fast, maintainable, and easy to
-        extend.
+        I mainly work on SaaS products, dashboards, and data-driven
+        applications, with a focus on usability, performance, and maintainable
+        architecture.
       </FadeInItem>
       <FadeInItem className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
         <PrimaryButton />
