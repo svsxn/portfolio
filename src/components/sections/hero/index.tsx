@@ -39,7 +39,6 @@ export default function Hero() {
         >
           <HeroPortrait />
         </motion.div>
-
         <motion.div
           initial="hidden"
           animate="visible"
@@ -48,7 +47,6 @@ export default function Hero() {
         >
           <HeroActions />
         </motion.div>
-
         <motion.div
           initial="hidden"
           animate="visible"
