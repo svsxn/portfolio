@@ -1,9 +1,4 @@
-import type { Variants } from "motion/react";
-
-type StaggerOptions = {
-  staggerChildren?: number;
-  delayChildren?: number;
-};
+import { type Variants } from "motion/react";
 
 type RevealOptions = {
   y?: number;
@@ -11,21 +6,6 @@ type RevealOptions = {
   delay?: number;
   ease?: "linear" | "easeIn" | "easeOut" | "easeInOut";
 };
-
-export function createStaggerVariants({
-  staggerChildren = 0.12,
-  delayChildren = 0.1,
-}: StaggerOptions = {}): Variants {
-  return {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren,
-        delayChildren,
-      },
-    },
-  };
-}
 
 export function createRevealVariants({
   y = 12,
