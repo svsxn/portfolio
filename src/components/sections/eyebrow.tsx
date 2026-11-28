@@ -12,7 +12,7 @@ export default function Eyebrow({
   hideDot,
 }: Props) {
   return (
-    <div className="mb-6 flex items-center gap-3 text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs md:mb-7">
+    <div className="mb-2 flex items-center gap-3 text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs md:mb-7">
       <span
         className={cn("inline-flex items-center", !hideDot && "gap-2 sm:gap-3")}
       >

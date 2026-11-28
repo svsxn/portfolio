@@ -27,7 +27,7 @@ export function HeroCopy() {
         variants={descriptionVariants}
         initial="hidden"
         animate="visible"
-        className="mt-6 max-w-xl text-[15px] leading-relaxed text-foreground/80 sm:mt-8 sm:text-lg sm:leading-8"
+        className="mt-4 max-w-xl text-[15px] leading-relaxed text-foreground/80 sm:mt-8 sm:text-lg sm:leading-8"
       >
         I build full-stack web applications with Next.js and Supabase, focusing
         on polished interfaces, reliable data flows, and maintainable
