@@ -27,7 +27,7 @@ export default function Hero() {
       className="relative isolate scroll-mt-18 overflow-visible"
     >
       <HeroBackground />
-      <div className="mx-auto grid min-h-[calc(100svh-72px)] w-full max-w-6xl grid-cols-1 content-center items-center gap-y-7 px-6 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-x-8 lg:gap-y-5">
+      <div className="mx-auto grid min-h-[calc(100svh-72px)] w-full max-w-6xl grid-cols-1 content-center items-center gap-y-7 px-6 pt-8 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-x-8 lg:gap-y-5">
         <div className="lg:col-start-1 lg:row-start-1">
           <HeroCopy />
         </div>
