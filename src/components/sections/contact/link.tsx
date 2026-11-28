@@ -1,4 +1,3 @@
-import Link from "next/link";
 import SvgIcon from "../../svg-icon";
 
 type Props = {
@@ -9,14 +8,14 @@ type Props = {
 
 export default function SocialLink({ name, href, icon }: Props) {
   return (
-    <Link
+    <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="text-muted-foreground hover:text-primary flex items-center gap-2 transition-colors"
+      className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
     >
       <SvgIcon path={icon} size={14} />
       <span className="text-xs">{name}</span>
-    </Link>
+    </a>
   );
 }

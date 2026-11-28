@@ -3,7 +3,7 @@ import Link from "next/link";
 import Background from "./background";
 import Image from "next/image";
 import { FadeInItem } from "@/components/motion/fade-in";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 
 type Props = {
@@ -45,33 +45,33 @@ export default function Project({ project }: Props) {
       </div>
       <div className="mt-6 flex items-center gap-3">
         {project.liveUrl ? (
-          <Button asChild size="sm" className="h-10 rounded-md px-4">
-            <Link href={project.liveUrl} target="_blank" rel="noreferrer">
-              Live Demo
-              <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
-            </Link>
-          </Button>
-        ) : null}
-
-        {project.githubUrl ? (
-          <Button
-            asChild
-            size="icon"
-            variant="outline"
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title}`}
             className={cn(
-              "size-10 rounded-xl bg-background/40",
-              !project.liveUrl && "w-auto px-4",
+              buttonVariants({ size: "sm" }),
+              "h-10 rounded-md px-4",
             )}
           >
-            <Link
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`View ${project.title} on GitHub`}
-            >
-              {!project.liveUrl ? <span>GitHub</span> : null}G
-            </Link>
-          </Button>
+            Live Demo
+            <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
+          </a>
+        ) : null}
+        {project.githubUrl ? (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} on GitHub`}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "icon" }),
+              "size-10 rounded-xl bg-background/40",
+            )}
+          >
+            G
+          </a>
         ) : null}
       </div>
     </FadeInItem>
