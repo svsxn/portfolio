@@ -1,5 +1,5 @@
 import { FadeIn, FadeInItem } from "../../motion/fade-in";
-import Label from "../label";
+import Label from "../eyebrow";
 import PrimaryButton from "./cta/primary";
 import SecondaryButton from "./cta/secondary";
 import TechStack from "./tech-stack";
@@ -15,7 +15,7 @@ export default function Content() {
       </FadeInItem>
       <FadeInItem
         as="h1"
-        className="text-[3.35rem] leading-[0.9] font-bold tracking-[-0.055em] text-balance text-foreground sm:text-6xl md:max-w-md md:text-[4rem] lg:max-w-none lg:text-[5.4rem]"
+        className="max-w-[9ch] text-[3.35rem] leading-[0.9] font-bold tracking-[-0.055em] text-balance text-foreground sm:text-6xl md:text-[4rem] lg:text-[5.4rem]"
       >
         Sebastian Magnucki
       </FadeInItem>
