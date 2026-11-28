@@ -1,16 +1,16 @@
 import { techStack } from "./tech-items";
 
-export default function TechStack() {
+export function TechStack() {
   return (
-    <div className="tracking-widest md:min-w-3xl">
-      <p className="text-foreground/80 text-xs font-bold tracking-[0.24em] uppercase">
+    <div className="md:min-w-3xl">
+      <p className="text-xs font-bold tracking-[0.24em] text-foreground/80 uppercase">
         Tech stack
       </p>
-      <ul className="text-muted-foreground mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm">
+      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm text-muted-foreground">
         {techStack.map((item) => (
           <li
             key={item.name}
-            className="hover:text-foreground flex cursor-default items-center gap-2 opacity-70 transition-[opacity,colors] hover:opacity-100"
+            className="flex cursor-default items-center gap-2 opacity-70 transition-[opacity,colors] hover:text-foreground hover:opacity-100"
           >
             <svg
               width="20"

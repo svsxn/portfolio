@@ -1,5 +1,5 @@
 import { FadeUp } from "@/components/motion/fade-up";
-import Label from "../label";
+import Label from "../eyebrow";
 import Card from "./card";
 import { Stagger } from "@/components/motion/stagger";
 
@@ -17,7 +17,7 @@ export default function Skills() {
           <h2 className="max-w-sm text-4xl font-semibold tracking-tight">
             Building fast products with modern web technologies
           </h2>
-          <p className="text-muted-foreground max-w-88 leading-relaxed">
+          <p className="max-w-88 leading-relaxed text-muted-foreground">
             I focus on scalable frontend architecture, server-first
             applications, realtime systems, and mainstainable backend
             infrastructure.
