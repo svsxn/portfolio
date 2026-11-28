@@ -1,8 +1,5 @@
 import * as motion from "motion/react-client";
 import Label from "../eyebrow";
-import PrimaryButton from "./actions/primary";
-import SecondaryButton from "./actions/secondary";
-import TechStack from "./tech-stack";
 import {
   createRevealVariants,
   createStaggerVariants,
