@@ -1,44 +1,55 @@
-"use client";
-
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { Menu } from "lucide-react";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { navItems } from "@/data/header";
 
 export default function MobileNavigation() {
-  const [open, setOpen] = useState(false);
-
   return (
     <div className="md:hidden">
-      <button
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-        aria-label="Toggle menu"
-      >
-        {open ? <X className="size-4" /> : <Menu className="size-4" />}
-      </button>
-      <div
-        className={cn(
-          "absolute top-full left-0 w-full border-b bg-background shadow-2xl transition-all duration-200",
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-2 opacity-0",
-        )}
-      >
-        <nav className="mx-auto flex w-full max-w-6xl flex-col px-6 py-4">
-          {navItems.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="border-b border-border/70 py-4 text-sm font-medium text-muted-foreground transition-colors last:border-b-0 hover:text-foreground focus:outline-none focus-visible:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
+      <Sheet>
+        <SheetTrigger
+          aria-label="Open navigation menu"
+          className="flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        >
+          <Menu className="size-4" aria-hidden="true" />
+        </SheetTrigger>
+        <SheetContent
+          side="right"
+          className="w-[min(85vw,22rem)] border-l border-border bg-background px-6 py-8"
+        >
+          <SheetHeader className="border-b border-border px-0 pt-0 pr-10 pb-5">
+            <SheetTitle className="text-base font-semibold">
+              Navigation
+            </SheetTitle>
+            <SheetDescription className="sr-only">
+              Navigate to different sections of the website.
+            </SheetDescription>
+          </SheetHeader>
+          <nav aria-label="Mobile navigation" className="flex flex-col">
+            {navItems.map((item) => (
+              <SheetClose
+                key={item.href}
+                render={
+                  <Link
+                    href={item.href}
+                    className="border-b border-border/70 py-4 text-sm font-medium text-muted-foreground transition-colors last:border-b-0 hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
+                  >
+                    {item.label}
+                  </Link>
+                }
+              />
+            ))}
+          </nav>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }
