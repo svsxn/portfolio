@@ -1,8 +1,8 @@
 import { projects } from "@/data/projects";
 import { FadeIn, FadeInItem } from "../../motion/fade-in";
-import Label from "../label";
 import FeaturedProject from "./cards/featured";
 import Project from "./cards/other";
+import Eyebrow from "../eyebrow";
 
 export default function Content() {
   const [featuredProject, ...otherProjects] = projects;
@@ -14,7 +14,7 @@ export default function Content() {
     >
       <div className="max-w-2xl">
         <FadeInItem>
-          <Label primaryText="Selected work" />
+          <Eyebrow primaryText="Selected work" />
         </FadeInItem>
         <FadeInItem
           as="h2"
