@@ -6,7 +6,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { navItems } from "@/data/header";
 
-export default function MobileMenu() {
+export default function MobileNavigation() {
   const [open, setOpen] = useState(false);
 
   return (

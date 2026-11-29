@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
 import { externalLinks } from "@/data/header";
 
-export function Actions() {
+export function HeaderActions() {
   return (
     <div className="flex items-center gap-4">
       <div className="flex gap-2">

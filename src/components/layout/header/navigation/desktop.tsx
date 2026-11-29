@@ -1,7 +1,7 @@
 import { navItems } from "@/data/header";
 import Link from "next/link";
 
-export function Navbar() {
+export function DesktopNavigation() {
   return (
     <nav
       aria-label="Main navigation"
