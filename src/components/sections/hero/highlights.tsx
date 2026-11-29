@@ -19,9 +19,9 @@ export function HeroHighlights() {
         Tech stack
       </p>
       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm text-muted-foreground">
-        {techStack.map(({ name, icon }, index) => (
+        {techStack.map((item, index) => (
           <motion.li
-            key={name}
+            key={item.name}
             initial="hidden"
             animate="visible"
             variants={createStaggerVariants({
@@ -31,8 +31,8 @@ export function HeroHighlights() {
             className="cursor-default"
           >
             <div className="flex items-center gap-2 opacity-70 transition-[opacity,color] hover:text-foreground hover:opacity-100">
-              <Image src={icon} alt="" width={24} height={24} />
-              <span className="text-nowrap">{name}</span>
+              <Image src={item.icon} alt="" width={24} height={24} />
+              <span className="text-nowrap">{item.name}</span>
             </div>
           </motion.li>
         ))}
