@@ -23,9 +23,9 @@ export default function MobileNavigation() {
         </SheetTrigger>
         <SheetContent
           side="right"
-          className="w-[min(85vw,22rem)] border-l border-border bg-background px-6 py-8"
+          className="w-[min(85vw,22rem)] border-l border-border bg-background px-6 py-5"
         >
-          <SheetHeader className="border-b border-border px-0 pt-0 pr-10 pb-5">
+          <SheetHeader className="border-b border-border px-0 pt-0 pb-5">
             <SheetTitle className="text-base font-semibold">
               Navigation
             </SheetTitle>
