@@ -37,6 +37,7 @@ export default function MobileNavigation() {
             {navItems.map((item) => (
               <SheetClose
                 key={item.href}
+                nativeButton={false}
                 render={
                   <Link
                     href={item.href}
