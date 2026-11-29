@@ -1,22 +1,22 @@
 export const techStack = [
   {
     name: "Next.js",
-    icon: "/icons/nextjs.svg",
+    icon: "/icons/hero/nextjs.svg",
   },
   {
     name: "TypeScript",
-    icon: "/icons/typescript.svg",
+    icon: "/icons/hero/typescript.svg",
   },
   {
     name: "Tailwind CSS",
-    icon: "/icons/tailwind.svg",
+    icon: "/icons/hero/tailwind.svg",
   },
   {
     name: "Supabase",
-    icon: "/icons/supabase.svg",
+    icon: "/icons/hero/supabase.svg",
   },
   {
     name: "PostgreSQL",
-    icon: "/icons/postgresql.svg",
+    icon: "/icons/hero/postgresql.svg",
   },
 ] as const;

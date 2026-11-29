@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { navItems } from "../links";
-import { externalLinks } from "../external-links";
 import Image from "next/image";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
+import { externalLinks, navItems } from "@/data/header";
 
 export default function Footer() {
   return (

@@ -1,8 +1,8 @@
 import { Separator } from "../../ui/separator";
 import { ModeToggle } from "../../theme/mode-toggle";
-import { externalLinks } from "../external-links";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
+import { externalLinks } from "@/data/header";
 
 export function Actions() {
   return (
@@ -13,14 +13,21 @@ export function Actions() {
             key={item.href}
             href={item.href}
             target="_blank"
-            rel="noreferrer"
-            aria-label=""
+            rel="noopener noreferrer"
+            aria-label={item.label}
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon" }),
-              "size-9 rounded-xl text-muted-foreground hover:bg-primary/10 hover:text-foreground",
+              "size-9 rounded-md text-muted-foreground hover:bg-primary/10",
             )}
           >
-            {item.svg}
+            <span
+              aria-hidden="true"
+              className="size-4 bg-current"
+              style={{
+                mask: `url(${item.icon}) center / contain no-repeat`,
+                WebkitMask: `url(${item.icon}) center / contain no-repeat`,
+              }}
+            />
           </a>
         ))}
       </div>
