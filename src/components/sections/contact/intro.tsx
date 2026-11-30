@@ -1,12 +1,12 @@
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { FadeIn, FadeInItem } from "../../motion/fade-in";
-import Eyebrow from "../eyebrow";
 import Connect from "./connect";
 
 export default function Intro() {
   return (
     <FadeIn onScroll stagger amount={0.15}>
       <FadeInItem>
-        <Eyebrow primaryText="Contact" />
+        <Eyebrow label="Contact" />
       </FadeInItem>
       <FadeInItem
         as="h2"

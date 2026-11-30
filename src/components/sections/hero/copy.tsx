@@ -1,6 +1,6 @@
 import * as motion from "motion/react-client";
-import Label from "../eyebrow";
 import { createRevealVariants } from "@/lib/motion/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 
 const labelVariants = createRevealVariants({ delay: 0.1 });
 const headingVariants = createRevealVariants({ delay: 0.25 });
@@ -10,10 +10,7 @@ export function HeroCopy() {
   return (
     <div className="max-w-2xl md:w-full">
       <motion.div variants={labelVariants} initial="hidden" animate="visible">
-        <Label
-          primaryText="Full-stack developer"
-          secondaryText="Next.js & Supabase"
-        />
+        <Eyebrow label="Full-stack developer" detail="Next.js & Supabase" />
       </motion.div>
       <motion.h1
         variants={headingVariants}
