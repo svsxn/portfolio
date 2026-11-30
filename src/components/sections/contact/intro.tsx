@@ -1,5 +1,5 @@
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { FadeIn, FadeInItem } from "../../motion/fade-in";
-import Eyebrow from "../eyebrow";
 import Connect from "./connect";
 
 export default function Intro() {

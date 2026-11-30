@@ -1,11 +1,24 @@
-import Background from "./background";
-import Content from "./content";
+import { projects } from "@/data/projects";
+import { ProjectsBackground } from "./background";
+import { FeaturedProject } from "./featured";
+import { ProjectsHeader } from "./header";
+import { ProjectGrid } from "./project-grid";
 
 export default function Projects() {
+  const [featuredProject, ...otherProjects] = projects;
+
   return (
-    <section id="projects" className="relative isolate scroll-mt-24">
-      <Background />
-      <Content />
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="relative isolate scroll-mt-24"
+    >
+      <ProjectsBackground />
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-12 sm:py-16 lg:py-20">
+        <ProjectsHeader />
+        <FeaturedProject project={featuredProject} />
+        <ProjectGrid projects={otherProjects} />
+      </div>
     </section>
   );
 }

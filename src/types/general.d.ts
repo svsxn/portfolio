@@ -4,7 +4,7 @@ type Project = {
   image: string;
   year: string;
   role: string;
-  stack: string[];
+  techStack: string[];
   highlights: string[];
   liveUrl?: string;
   githubUrl?: string;

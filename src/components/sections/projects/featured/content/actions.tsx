@@ -1,15 +1,10 @@
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import { ExternalLinkIcon } from "lucide-react";
-import Link from "next/link";
 
-type Props = {
-  liveUrl?: string;
-  githubUrl?: string;
-  classname?: string;
-};
+type Props = Pick<Project, "liveUrl" | "githubUrl">;
 
-export default function Actions({ liveUrl, githubUrl, classname }: Props) {
+export function FeaturedProjectActions({ liveUrl, githubUrl }: Props) {
   const primaryClassName = cn(
     buttonVariants({ size: "sm" }),
     "h-11 rounded-md border-none px-5 font-bold shadow-[0_0_0_1px_--alpha(var(--foreground)/8%),0_18px_40px_--alpha(var(--primary)/18%)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_--alpha(var(--foreground)/10%),0_25px_60px_--alpha(var(--primary)/30%)] hover:brightness-110 sm:h-10",
@@ -21,10 +16,8 @@ export default function Actions({ liveUrl, githubUrl, classname }: Props) {
   );
 
   return (
-    <div
-      className={cn("grid grid-cols-2 gap-3 sm:flex sm:flex-wrap", classname)}
-    >
-      {liveUrl ? (
+    <div className="mt-6 flex flex-wrap gap-3">
+      {liveUrl && (
         <a
           href={liveUrl}
           target="_blank"
@@ -32,32 +25,22 @@ export default function Actions({ liveUrl, githubUrl, classname }: Props) {
           className={primaryClassName}
         >
           Live Demo
-          <ExternalLinkIcon className="ml-2 size-4" />
+          <ExternalLinkIcon aria-hidden="true" className="ml-1 size-4" />
         </a>
-      ) : (
-        <Button disabled size="sm" className={primaryClassName}>
-          Live Demo
-          <ExternalLinkIcon className="ml-2 size-4" />
-        </Button>
       )}
-      {githubUrl ? (
+      {githubUrl && (
         <a
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={secondaryClassName}
         >
+          <span
+            aria-hidden="true"
+            className="mr-1 size-4 shrink-0 bg-current [mask-image:url('/icons/header/github.svg')] mask-contain mask-center mask-no-repeat"
+          />
           GitHub
         </a>
-      ) : (
-        <Button
-          disabled
-          variant="outline"
-          size="sm"
-          className={secondaryClassName}
-        >
-          GitHub
-        </Button>
       )}
     </div>
   );
