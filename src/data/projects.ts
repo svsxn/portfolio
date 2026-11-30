@@ -2,14 +2,14 @@ export const projects: Project[] = [
   {
     title: "Analytics Dashboard",
     description:
-      "A production-style analytics dashboard for tracking key metrics, managing data, and generating insights in real time.",
+      "A production-ready analytics dashboard for tracking key metrics, managing data, and generating actionable insights in real time.",
     image: "/projects/analytics-dashboard.jpg",
     year: "2024",
     role: "Full-Stack Developer",
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Recharts"],
+    stack: ["Next.js", "TypeScript", "Supabase", "Recharts"],
     highlights: [
-      "Secure Supabase Auth with Row Level Security",
-      "Real-time data updates and responsive dashboard UI",
+      "Secure authentication with Supabase (RLS)",
+      "Real-time data updates and responsive UI",
       "Advanced filtering, date ranges, and data visualizations",
     ],
     liveUrl: "#",

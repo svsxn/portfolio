@@ -47,7 +47,7 @@ export default function Actions({ liveUrl, githubUrl, classname }: Props) {
           rel="noopener noreferrer"
           className={secondaryClassName}
         >
-          View on GitHub
+          GitHub
         </a>
       ) : (
         <Button
@@ -56,7 +56,7 @@ export default function Actions({ liveUrl, githubUrl, classname }: Props) {
           size="sm"
           className={secondaryClassName}
         >
-          View on GitHub
+          GitHub
         </Button>
       )}
     </div>
