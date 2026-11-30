@@ -8,7 +8,7 @@ const descriptionVariants = createRevealVariants({ delay: 0.4 });
 
 export function HeroCopy() {
   return (
-    <div className="max-w-2xl md:w-full lg:mx-0">
+    <div className="max-w-2xl md:w-full">
       <motion.div variants={labelVariants} initial="hidden" animate="visible">
         <Label
           primaryText="Full-stack developer"
