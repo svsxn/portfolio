@@ -12,7 +12,7 @@ export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
           href={liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(buttonVariants({ size: "sm" }), "rounded-m h-10 px-3")}
+          className={cn(buttonVariants({ size: "sm" }), "h-10 px-3")}
         >
           Live Demo
           <ExternalLink
@@ -31,7 +31,7 @@ export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
           title="View source on GitHub"
           className={cn(
             buttonVariants({ variant: "outline", size: "icon" }),
-            "size-10 rounded-md bg-background/40",
+            "size-10 bg-background/40",
           )}
         >
           <span
