@@ -1,11 +1,23 @@
+import * as motion from "motion/react-client";
+import { createRevealVariants } from "@/lib/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+const ctaVariants = createRevealVariants({
+  y: 10,
+});
+
 export function ProjectsCTA() {
   return (
-    <div className="mt-10 flex w-full justify-center">
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.5 }}
+      variants={ctaVariants}
+      className="mt-10 flex w-full justify-center"
+    >
       <Link
         href="/projects"
         className={cn(
@@ -16,6 +28,6 @@ export function ProjectsCTA() {
         View all projects
         <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
       </Link>
-    </div>
+    </motion.div>
   );
 }
