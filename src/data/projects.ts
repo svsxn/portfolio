@@ -2,7 +2,7 @@ export const projects = [
   {
     title: "Analytics Dashboard",
     description:
-      "A production-ready analytics dashboard for tracking key metrics, managing data, and generating actionable insights in real time.",
+      "Analytics platform with interactive visualizations, date-range filtering, and real-time data updates.",
     image: "/preview.png",
     year: "2024",
     role: "Full-Stack Developer",
@@ -18,7 +18,7 @@ export const projects = [
   {
     title: "TaskFlow",
     description:
-      "A task management application with team collaboration, real-time updates, and project tracking.",
+      "Project management application with collaborative workspaces, task organization, and progress tracking.",
     image: "/preview.png",
     year: "2024",
     role: "Full-Stack Developer",
@@ -30,7 +30,7 @@ export const projects = [
   {
     title: "Finance Tracker",
     description:
-      "A personal finance tracker for managing expenses, budgets, and financial goals.",
+      "Personal finance application for tracking transactions, managing budgets, and visualizing spending patterns.",
     image: "/preview.png",
     year: "2024",
     role: "Full-Stack Developer",
@@ -42,7 +42,7 @@ export const projects = [
   {
     title: "Chat App",
     description:
-      "A real-time chat application with private messaging, groups, and file sharing.",
+      "Real-time messaging application with private conversations, group chats, and file sharing.",
     image: "/preview.png",
     year: "2024",
     role: "Full-Stack Developer",
