@@ -41,7 +41,7 @@ export function FeaturedProjectActions({ liveUrl, githubUrl }: Props) {
         >
           <span
             aria-hidden="true"
-            className="mr-1 size-4 shrink-0 bg-current [mask-image:url('/icons/header/github.svg')] mask-contain mask-center mask-no-repeat"
+            className="mr-1 size-4 shrink-0 bg-current mask-[url('/icons/header/github.svg')] mask-contain mask-center mask-no-repeat"
           />
           GitHub
         </a>

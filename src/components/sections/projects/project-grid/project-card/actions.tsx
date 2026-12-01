@@ -1,7 +1,6 @@
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import { ExternalLink } from "lucide-react";
-import Image from "next/image";
 
 type Props = Pick<Project, "liveUrl" | "githubUrl">;
 
@@ -13,7 +12,7 @@ export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
           href={liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(buttonVariants({ size: "sm" }), "h-10 rounded-md px-4")}
+          className={cn(buttonVariants({ size: "sm" }), "rounded-m h-10 px-3")}
         >
           Live Demo
           <ExternalLink
@@ -37,7 +36,7 @@ export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
         >
           <span
             aria-hidden="true"
-            className="size-4 bg-foreground [mask-image:url('/icons/header/github.svg')] mask-contain mask-center mask-no-repeat"
+            className="size-4 bg-foreground mask-[url('/icons/header/github.svg')] mask-contain mask-center mask-no-repeat"
           />
         </a>
       )}
