@@ -1,22 +1,25 @@
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import { ExternalLink } from "lucide-react";
-import Image from "next/image";
 
 type Props = Pick<Project, "liveUrl" | "githubUrl">;
 
 export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
   return (
-    <div className="mt-auto flex items-center gap-3 pt-6">
+    <div className="mt-auto flex items-center gap-3 pt-3">
       {liveUrl && (
         <a
           href={liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(buttonVariants({ size: "sm" }), "h-10 rounded-md px-4")}
+          className={cn(buttonVariants({ size: "sm" }), "h-10 px-3")}
         >
           Live Demo
-          <ExternalLink aria-hidden="true" className="size-3.5" />
+          <ExternalLink
+            aria-hidden="true"
+            strokeWidth={2.2}
+            className="size-3.5"
+          />
         </a>
       )}
       {githubUrl && (
@@ -28,12 +31,12 @@ export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
           title="View source on GitHub"
           className={cn(
             buttonVariants({ variant: "outline", size: "icon" }),
-            "size-10 rounded-md bg-background/40",
+            "size-10 bg-background/40",
           )}
         >
           <span
             aria-hidden="true"
-            className="size-4 bg-foreground [mask-image:url('/icons/header/github.svg')] mask-contain mask-center mask-no-repeat"
+            className="size-4 bg-foreground mask-[url('/icons/header/github.svg')] mask-contain mask-center mask-no-repeat"
           />
         </a>
       )}

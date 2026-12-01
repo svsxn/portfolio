@@ -4,7 +4,7 @@ type Project = {
   image: string;
   year: string;
   role: string;
-  techStack: string[];
+  techStack: TechnologyKey[];
   highlights: string[];
   liveUrl?: string;
   githubUrl?: string;
@@ -13,5 +13,18 @@ type Project = {
 type Link = {
   name: string;
   href: string;
+  icon: string;
+};
+
+type TechnologyKey =
+  | "nextjs"
+  | "typescript"
+  | "tailwind"
+  | "supabase"
+  | "postgres"
+  | "recharts";
+
+type Technology = {
+  name: string;
   icon: string;
 };

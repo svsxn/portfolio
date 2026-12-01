@@ -3,6 +3,7 @@ import { ProjectsBackground } from "./background";
 import { FeaturedProject } from "./featured";
 import { ProjectsHeader } from "./header";
 import { ProjectGrid } from "./project-grid";
+import { ProjectsCTA } from "./cta";
 
 export default function Projects() {
   const [featuredProject, ...otherProjects] = projects;
@@ -18,6 +19,7 @@ export default function Projects() {
         <ProjectsHeader />
         <FeaturedProject project={featuredProject} />
         <ProjectGrid projects={otherProjects} />
+        <ProjectsCTA />
       </div>
     </section>
   );

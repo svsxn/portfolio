@@ -1,4 +1,5 @@
 import { techStack } from "@/data/hero";
+import { technologies } from "@/data/technologies";
 import { createStaggerVariants } from "@/lib/motion/reveal";
 import * as motion from "motion/react-client";
 import Image from "next/image";
@@ -19,23 +20,27 @@ export function HeroHighlights() {
         Tech stack
       </p>
       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm text-muted-foreground">
-        {techStack.map((item, index) => (
-          <motion.li
-            key={item.name}
-            initial="hidden"
-            animate="visible"
-            variants={createStaggerVariants({
-              index,
-              ...staggerOptions,
-            })}
-            className="cursor-default"
-          >
-            <div className="flex items-center gap-2 opacity-70 transition-[opacity,color] hover:text-foreground hover:opacity-100">
-              <Image src={item.icon} alt="" width={24} height={24} />
-              <span className="text-nowrap">{item.name}</span>
-            </div>
-          </motion.li>
-        ))}
+        {techStack.map((technologyKey, index) => {
+          const technology = technologies[technologyKey];
+
+          return (
+            <motion.li
+              key={technologyKey}
+              initial="hidden"
+              animate="visible"
+              variants={createStaggerVariants({
+                index,
+                ...staggerOptions,
+              })}
+              className="cursor-default"
+            >
+              <div className="flex items-center gap-2 opacity-70 transition-[opacity,color] hover:text-foreground hover:opacity-100">
+                <Image src={technology.icon} alt="" width={24} height={24} />
+                <span className="text-nowrap">{technology.name}</span>
+              </div>
+            </motion.li>
+          );
+        })}
       </ul>
     </div>
   );
