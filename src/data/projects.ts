@@ -1,4 +1,4 @@
-export const projects: Project[] = [
+export const projects = [
   {
     title: "Analytics Dashboard",
     description:
@@ -6,7 +6,7 @@ export const projects: Project[] = [
     image: "/preview.png",
     year: "2024",
     role: "Full-Stack Developer",
-    techStack: ["Next.js", "TypeScript", "Supabase", "Recharts"],
+    techStack: ["nextjs", "typescript", "supabase", "recharts"],
     highlights: [
       "Secure authentication with Supabase (RLS)",
       "Real-time data updates and responsive UI",
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     image: "/preview.png",
     year: "2024",
     role: "Full-Stack Developer",
-    techStack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    techStack: ["nextjs", "typescript", "supabase", "tailwind"],
     highlights: [],
     liveUrl: "#",
     githubUrl: "#",
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     image: "/preview.png",
     year: "2024",
     role: "Full-Stack Developer",
-    techStack: ["Next.js", "TypeScript", "Supabase", "Recharts"],
+    techStack: ["nextjs", "typescript", "supabase", "recharts"],
     highlights: [],
     liveUrl: "#",
     githubUrl: "#",
@@ -46,9 +46,9 @@ export const projects: Project[] = [
     image: "/preview.png",
     year: "2024",
     role: "Full-Stack Developer",
-    techStack: ["Next.js", "TypeScript", "Supabase", "Realtime"],
+    techStack: ["nextjs", "typescript", "supabase"],
     highlights: [],
     liveUrl: "#",
     githubUrl: "#",
   },
-];
+] satisfies Project[];

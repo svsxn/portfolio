@@ -1,16 +1,24 @@
+import { technologies } from "@/data/technologies";
+import Image from "next/image";
+
 type Props = Pick<Project, "techStack">;
 
 export function ProjectCardTechStack({ techStack }: Props) {
   return (
     <ul className="mt-5 flex flex-wrap gap-2">
-      {techStack.map((technology) => (
-        <li
-          key={technology}
-          className="rounded-full border bg-background/50 px-3 py-1 text-xs text-muted-foreground"
-        >
-          {technology}
-        </li>
-      ))}
+      {techStack.map((technologyKey) => {
+        const technology = technologies[technologyKey];
+
+        return (
+          <li
+            key={technologyKey}
+            className="flex items-center gap-1.5 rounded-full border bg-background/70 px-2 py-1 text-xs font-medium text-muted-foreground"
+          >
+            <Image src={technology.icon} alt="" width={12} height={12} />
+            <span className="text-nowrap">{technology.name}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }
