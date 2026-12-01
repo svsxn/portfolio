@@ -1,5 +1,8 @@
 import * as motion from "motion/react-client";
-import { createStaggerVariants } from "@/lib/motion/reveal";
+import {
+  createRevealVariants,
+  createStaggerVariants,
+} from "@/lib/motion/reveal";
 import { Eyebrow } from "./eyebrow";
 
 type Props = {
@@ -9,20 +12,19 @@ type Props = {
   description: string;
 };
 
-const eyebrowVariants = createStaggerVariants({
-  index: 0,
+const eyebrowVariants = createRevealVariants({
   y: 8,
   duration: 0.4,
 });
 
-const titleVariants = createStaggerVariants({
-  index: 1,
+const titleVariants = createRevealVariants({
+  delay: 0.12,
   y: 14,
   duration: 0.5,
 });
 
-const descriptionVariants = createStaggerVariants({
-  index: 2,
+const descriptionVariants = createRevealVariants({
+  delay: 0.24,
   y: 12,
   duration: 0.5,
 });
