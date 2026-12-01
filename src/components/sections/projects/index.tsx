@@ -1,24 +1,23 @@
 import { projects } from "@/data/projects";
 import { ProjectsBackground } from "./background";
 import { FeaturedProject } from "./featured";
-import { ProjectsHeader } from "./header";
 import { ProjectGrid } from "./project-grid";
 import { ProjectsCTA } from "./cta";
 import { SectionIntro } from "@/components/ui/section-intro";
 
-const portraitVariants = createRevealVariants({
-  y: 16,
-  duration: 0.5,
-  delay: 0.8,
-});
+// const portraitVariants = createRevealVariants({
+//   y: 16,
+//   duration: 0.5,
+//   delay: 0.8,
+// });
 
-const actionsVariants = createRevealVariants({
-  delay: 1.05,
-});
+// const actionsVariants = createRevealVariants({
+//   delay: 1.05,
+// });
 
-const highlightsVariants = createRevealVariants({
-  delay: 1.3,
-});
+// const highlightsVariants = createRevealVariants({
+//   delay: 1.3,
+// });
 
 export default function Projects() {
   const [featuredProject, ...otherProjects] = projects;
