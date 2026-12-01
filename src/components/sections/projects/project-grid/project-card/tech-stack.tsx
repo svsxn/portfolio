@@ -5,7 +5,7 @@ type Props = Pick<Project, "techStack">;
 
 export function ProjectCardTechStack({ techStack }: Props) {
   return (
-    <ul className="mt-5 flex flex-wrap gap-2">
+    <ul className="flex flex-wrap gap-2">
       {techStack.map((technologyKey) => {
         const technology = technologies[technologyKey];
 

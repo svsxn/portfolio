@@ -6,7 +6,7 @@ type Props = Pick<Project, "liveUrl" | "githubUrl">;
 
 export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
   return (
-    <div className="mt-auto flex items-center gap-3 pt-6">
+    <div className="mt-auto flex items-center gap-3 pt-3">
       {liveUrl && (
         <a
           href={liveUrl}
