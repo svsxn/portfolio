@@ -16,7 +16,11 @@ export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
           className={cn(buttonVariants({ size: "sm" }), "h-10 rounded-md px-4")}
         >
           Live Demo
-          <ExternalLink aria-hidden="true" className="size-3.5" />
+          <ExternalLink
+            aria-hidden="true"
+            strokeWidth={2.2}
+            className="size-3.5"
+          />
         </a>
       )}
       {githubUrl && (

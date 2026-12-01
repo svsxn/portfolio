@@ -25,7 +25,11 @@ export function FeaturedProjectActions({ liveUrl, githubUrl }: Props) {
           className={primaryClassName}
         >
           Live Demo
-          <ExternalLinkIcon aria-hidden="true" className="ml-1 size-4" />
+          <ExternalLinkIcon
+            aria-hidden="true"
+            strokeWidth={2.5}
+            className="ml-1 size-4"
+          />
         </a>
       )}
       {githubUrl && (
