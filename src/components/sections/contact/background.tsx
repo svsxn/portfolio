@@ -1,5 +1,5 @@
-export default function Background() {
+export function ContactBackground() {
   return (
-    <div className="bg-primary/13 absolute top-0 left-1/3 size-100 rounded-full blur-3xl" />
+    <div className="absolute top-0 left-1/3 z-0 size-100 rounded-full bg-primary/13 blur-3xl" />
   );
 }

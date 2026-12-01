@@ -7,7 +7,7 @@ import { Eyebrow } from "./eyebrow";
 
 type Props = {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   titleId: string;
   description: string;
 };
