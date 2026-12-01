@@ -20,8 +20,8 @@ export function ProjectCard({ project }: Props) {
             src={project.image}
             alt={`${project.title} application preview`}
             fill
-            sizes="(min-width: 1024px) 33vw, 100vw"
-            className="object-cover brightness-80 transition duration-500 group-hover:scale-[1.025] group-hover:brightness-100"
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition duration-500 group-hover:scale-[1.025]"
           />
         </div>
         <h3 className="mt-2 text-lg font-bold tracking-[-0.035em]">
