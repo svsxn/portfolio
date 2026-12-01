@@ -8,7 +8,7 @@ export function SecondaryButton() {
       href="#contact"
       className={cn(
         buttonVariants({ variant: "outline", size: "lg" }),
-        "h-11 px-7 font-bold hover:-translate-y-0.5 hover:border-primary/40! hover:bg-primary/10 sm:h-12",
+        "h-11 px-7 font-bold hover:-translate-y-0.5 hover:border-primary/35! hover:bg-primary/10 sm:h-12",
       )}
     >
       Contact Me

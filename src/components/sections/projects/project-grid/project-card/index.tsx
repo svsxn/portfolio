@@ -12,7 +12,7 @@ type Props = {
 
 export function ProjectCard({ project }: Props) {
   return (
-    <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border bg-card/45 p-5 shadow-xl transition-colors hover:border-primary/35 hover:bg-card/65 sm:p-6">
+    <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border bg-card p-5 shadow-xl transition-colors hover:border-primary/35 sm:p-6">
       <ProjectCardBackground />
       <div className="relative z-10 flex h-full flex-col gap-2">
         <div className="relative aspect-16/10 overflow-hidden rounded-xl bg-background/60">
