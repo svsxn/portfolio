@@ -14,7 +14,7 @@ export function FeaturedProjectTechStack({ techStack }: Props) {
             key={technologyKey}
             className="flex items-center gap-1.5 rounded-full border bg-background/70 px-2 py-1 text-xs font-medium text-muted-foreground"
           >
-            <Image src={technology.icon} alt="" width={12} height={12} />
+            <Image src={technology.icon} alt="" width={14} height={14} />
             <span className="text-nowrap">{technology.name}</span>
           </li>
         );
