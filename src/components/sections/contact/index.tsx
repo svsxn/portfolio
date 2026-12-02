@@ -1,8 +1,7 @@
 import { SectionIntro } from "@/components/ui/section-intro";
-import { FadeIn } from "../../motion/fade-in";
 import { ContactBackground } from "./background";
-import Card from "./card";
 import { ContactSocialLinks } from "./social-links";
+import { ContactForm } from "./form";
 
 export default function Contact() {
   return (
@@ -12,7 +11,7 @@ export default function Contact() {
       className="relative isolate scroll-mt-12"
     >
       <ContactBackground />
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-between gap-8 px-6 py-12 sm:py-16 lg:flex-row lg:gap-10 lg:py-20">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-between gap-6 px-6 py-12 sm:py-16 lg:flex-row lg:gap-8 lg:py-20">
         <div>
           <SectionIntro
             eyebrow="Contact"
@@ -31,12 +30,7 @@ export default function Contact() {
           </div>
           <ContactSocialLinks />
         </div>
-        <FadeIn onScroll scale amount={0.12}>
-          <Card />
-        </FadeIn>
-        {/*<FadeIn onScroll amount={0.2} className="block sm:hidden">
-          <Connect />
-        </FadeIn>*/}
+        <ContactForm />
       </div>
     </section>
   );
