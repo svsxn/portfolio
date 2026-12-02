@@ -13,11 +13,11 @@ export function ContactSocialLinks() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-md border bg-background/70 px-3 py-2 text-xs font-medium text-muted-foreground transition-[color,border-color,translate] duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:text-foreground"
+              className="group flex items-center gap-1.5 rounded-md border bg-background/70 px-3 py-2 text-xs font-medium text-muted-foreground transition-[color,border-color,background-color] duration-200 hover:border-primary/35 hover:bg-primary/10 hover:text-foreground"
             >
               <span
                 aria-hidden="true"
-                className="mr-1 size-4 shrink-0 bg-current mask-contain mask-center mask-no-repeat"
+                className="mr-1 size-4 shrink-0 bg-current mask-contain mask-center mask-no-repeat transition-[background-color] duration-200 group-hover:bg-primary"
                 style={{
                   maskImage: `url("${social.icon}")`,
                   WebkitMaskImage: `url("${social.icon}")`,
