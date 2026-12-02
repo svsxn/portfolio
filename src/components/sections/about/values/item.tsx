@@ -6,8 +6,8 @@ export function AboutValueItem({ value }: Props) {
   const Icon = value.icon;
 
   return (
-    <article className="flex gap-5 border-t not-first:py-5 first:border-t-0 md:border-t-0 md:px-7 md:py-0 first:md:pl-0 last:md:pr-0">
-      <div className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/7">
+    <article className="flex gap-5 border-t first:border-t-0 max-lg:py-5 first:max-lg:pt-0 lg:border-t-0 lg:px-7 lg:py-0 first:lg:pl-0 last:lg:pr-0">
+      <div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-primary/10">
         <Icon aria-hidden="true" className="size-7 text-primary" />
       </div>
       <div className="min-w-0 space-y-2">

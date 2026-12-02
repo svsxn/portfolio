@@ -7,7 +7,7 @@ export function AboutValues() {
       <h3 className="text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs">
         What matters to me
       </h3>
-      <div className="grid gap-5 md:grid-cols-3 md:gap-0 md:divide-x">
+      <div className="grid lg:grid-cols-3 lg:divide-x">
         {aboutContent.values.map((value) => (
           <AboutValueItem key={value.title} value={value} />
         ))}

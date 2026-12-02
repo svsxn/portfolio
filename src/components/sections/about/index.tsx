@@ -20,7 +20,7 @@ export default function About() {
               </>
             }
             titleId="about-title"
-            description="My journey into web development started during my final years of technical school. I wanted to go beyond what I was learning in the classroom, so a friend and I decided to start building websites on our own."
+            description="During my final years of technical school, I wanted to learn beyond the classroom. A friend and I started building websites, turning our free time into hands-on experience."
           />
           <AboutIntroduction />
         </div>

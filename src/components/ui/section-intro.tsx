@@ -40,7 +40,7 @@ export function SectionIntro({ eyebrow, title, titleId, description }: Props) {
       <motion.h2
         id={titleId}
         variants={titleVariants}
-        className="mt-6 max-w-150 text-4xl font-bold tracking-[-0.045em] text-balance sm:text-5xl lg:text-6xl"
+        className="mt-6 max-w-150 text-4xl font-bold tracking-[-0.045em] sm:text-5xl lg:text-6xl"
       >
         {title}
       </motion.h2>
