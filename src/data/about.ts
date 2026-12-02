@@ -1,10 +1,4 @@
-import { Layers3, Code2, TrendingUp, type LucideIcon } from "lucide-react";
-
-export type AboutValue = {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-};
+import { Layers3, Code2, TrendingUp } from "lucide-react";
 
 export const aboutContent = {
   introduction: {
@@ -13,11 +7,8 @@ export const aboutContent = {
     title: "Built from curiosity.",
     highlightedTitle: "Driven by the process.",
     lead: "My journey into web development started during my final years of technical school. I wanted to go beyond what I was learning in the classroom, so a friend and I decided to start building websites on our own.",
-    paragraphs: [
-      "We spent our free time learning, experimenting and turning ideas into real projects. What started as a way to challenge ourselves gradually grew into something more — we landed our first clients, took on bigger projects and learned just how much there was to explore.",
-
-      "I initially focused on backend development, working with Django and Supabase. Over time, I expanded into frontend development and discovered that I enjoy the entire process of bringing a product to life — from its architecture and functionality to the details of its interface.",
-    ],
+    paragraph:
+      "We gradually landed our first clients and took on bigger projects. I started with backend development using Django and Supabase, then expanded into frontend development. Today, I enjoy the entire process of building a product — from database design and application logic to the final interface.",
   },
 
   values: [
