@@ -11,7 +11,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      aria-labelledby="projects-heading"
+      aria-labelledby="projects-title"
       className="relative isolate scroll-mt-24"
     >
       <ProjectsBackground />
@@ -19,7 +19,7 @@ export default function Projects() {
         <SectionIntro
           eyebrow="Selected work"
           title="Selected Projects"
-          titleId="projects-heading"
+          titleId="projects-title"
           description="A focused selection of web applications built with Next.js, Supabase,
         TypeScript, and scalable product architecture."
         />

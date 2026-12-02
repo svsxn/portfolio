@@ -1,13 +1,11 @@
 import * as motion from "motion/react-client";
-import {
-  createRevealVariants,
-  createStaggerVariants,
-} from "@/lib/motion/reveal";
+import { createRevealVariants } from "@/lib/motion/reveal";
 import { Eyebrow } from "./eyebrow";
+import { ReactNode } from "react";
 
 type Props = {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   titleId: string;
   description: string;
 };
