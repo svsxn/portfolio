@@ -30,7 +30,6 @@ const descriptionVariants = createRevealVariants({
 export function SectionIntro({ eyebrow, title, titleId, description }: Props) {
   return (
     <motion.div
-      className="max-w-2xl"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
@@ -41,13 +40,13 @@ export function SectionIntro({ eyebrow, title, titleId, description }: Props) {
       <motion.h2
         id={titleId}
         variants={titleVariants}
-        className="mt-6 text-4xl font-bold tracking-[-0.045em] text-balance sm:text-5xl lg:text-6xl"
+        className="mt-6 max-w-lg text-4xl font-bold tracking-[-0.045em] text-balance sm:text-5xl lg:text-6xl"
       >
         {title}
       </motion.h2>
       <motion.p
         variants={descriptionVariants}
-        className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:leading-8"
+        className="mt-5 max-w-lg leading-7 text-muted-foreground"
       >
         {description}
       </motion.p>
