@@ -50,7 +50,7 @@ export default function Contact() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
             variants={availabilityVariants}
-            className="mt-8"
+            className="mt-4"
           >
             <ContactAvailabilityBadge />
           </motion.div>
@@ -59,7 +59,7 @@ export default function Contact() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
             variants={socialLinksVariants}
-            className="mt-6"
+            className="mt-8"
           >
             <ContactSocialLinks />
           </motion.div>
