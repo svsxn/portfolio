@@ -1,10 +1,4 @@
-import { Layers3, Code2, TrendingUp, type LucideIcon } from "lucide-react";
-
-export type AboutValue = {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-};
+import { Layers3, Code2, TrendingUp } from "lucide-react";
 
 export const aboutContent = {
   introduction: {
