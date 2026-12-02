@@ -1,7 +1,28 @@
+import * as motion from "motion/react-client";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { ContactBackground } from "./background";
 import { ContactSocialLinks } from "./social-links";
 import { ContactForm } from "./form";
+import { createRevealVariants } from "@/lib/motion/reveal";
+import { ContactAvailabilityBadge } from "./availability-badge";
+
+const availabilityVariants = createRevealVariants({
+  delay: 0.34,
+  y: 10,
+  duration: 0.45,
+});
+
+const socialLinksVariants = createRevealVariants({
+  delay: 0.44,
+  y: 10,
+  duration: 0.45,
+});
+
+const formVariants = createRevealVariants({
+  delay: 0.16,
+  y: 18,
+  duration: 0.55,
+});
 
 export default function Contact() {
   return (
@@ -24,13 +45,34 @@ export default function Contact() {
             titleId="contact-title"
             description="I build modern web applications, from SaaS dashboards and internal tools to full-stack products. Have an idea or a project in mind? Let's discuss how to bring it to life."
           />
-          <div className="mt-8 flex w-fit items-center gap-2 rounded-full border bg-background/85 px-4 py-2.5 text-xs font-medium text-muted-foreground shadow-xl backdrop-blur-md">
-            <span className="size-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_--alpha(var(--primary)/80%)]" />
-            Available for freelance projects
-          </div>
-          <ContactSocialLinks />
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={availabilityVariants}
+            className="mt-8"
+          >
+            <ContactAvailabilityBadge />
+          </motion.div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={socialLinksVariants}
+            className="mt-6"
+          >
+            <ContactSocialLinks />
+          </motion.div>
         </div>
-        <ContactForm />
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={formVariants}
+          className="w-full lg:max-w-105"
+        >
+          <ContactForm />
+        </motion.div>
       </div>
     </section>
   );

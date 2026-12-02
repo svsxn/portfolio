@@ -2,7 +2,7 @@ import { socialLinks } from "@/data/contact";
 
 export function ContactSocialLinks() {
   return (
-    <div className="mt-6 flex flex-col items-center gap-4 border-t pt-8 sm:flex-row sm:gap-10">
+    <div className="flex flex-col items-center gap-4 border-t pt-8 sm:flex-row sm:gap-10">
       <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
         Let&apos;s connect
       </span>
