@@ -13,8 +13,8 @@ export function AboutPersonal() {
           alt=""
           width={2148}
           height={732}
-          sizes="(max-width: 1023px) 55vw, 420px"
-          className="pointer-events-none absolute -right-24 -bottom-10 z-0 h-auto w-[72%] max-w-90 object-contain object-bottom-right opacity-80 lg:w-[min(38%,420px)]"
+          sizes="(max-width: 1023px) 35vw, 420px"
+          className="pointer-events-none absolute -right-12 -bottom-10 z-0 h-auto w-[72%] max-w-90 object-contain object-bottom-right opacity-80 lg:-right-24 lg:w-[min(38%,420px)]"
         />
         <div className="relative z-10 flex items-start gap-4 pb-[clamp(5rem,28vw,12rem)] lg:items-center lg:gap-8 lg:pr-[clamp(16rem,20%,38rem)] lg:pb-0">
           <div className="flex size-16 shrink-0 items-center justify-center rounded-lg bg-primary/10">
