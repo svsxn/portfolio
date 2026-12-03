@@ -1,4 +1,4 @@
-import { Layers3, Code2, TrendingUp } from "lucide-react";
+import { Layers3, Code2, TrendingUp, Guitar } from "lucide-react";
 
 export const aboutContent = {
   introduction: {
@@ -35,6 +35,6 @@ export const aboutContent = {
     title: "Beyond the screen",
     description:
       "When I'm not coding, you'll probably find me listening to music or playing guitar. I'm particularly drawn to rock, grunge and blues — and I taught myself to play guitar, which has been a good lesson in patience, consistency and learning through practice.",
-    tags: ["Rock", "Grunge", "Blues"],
+    icon: Guitar,
   },
 };
