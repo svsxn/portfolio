@@ -1,6 +1,7 @@
 import { SectionIntro } from "@/components/ui/section-intro";
 import { AboutIntroduction } from "./introduction";
 import { AboutValues } from "./values";
+import { AboutPersonal } from "./personal";
 
 export default function About() {
   return (
@@ -25,6 +26,7 @@ export default function About() {
           <AboutIntroduction />
         </div>
         <AboutValues />
+        <AboutPersonal />
       </div>
     </section>
   );
