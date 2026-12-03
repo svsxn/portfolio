@@ -12,7 +12,7 @@ export function ProjectCardTechStack({ techStack }: Props) {
         return (
           <li
             key={technologyKey}
-            className="flex items-center gap-1.5 rounded-full border bg-background/70 px-2 py-1 text-xs font-medium text-muted-foreground"
+            className="flex items-center gap-1.5 rounded-full border bg-background/70 px-2.25 py-1 text-xs font-medium text-muted-foreground"
           >
             <Image src={technology.icon} alt="" width={14} height={14} />
             <span className="text-nowrap">{technology.name}</span>
