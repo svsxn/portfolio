@@ -12,7 +12,7 @@ export function ProjectCardActions({ liveUrl, githubUrl }: Props) {
           href={liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(buttonVariants({ size: "sm" }), "h-10 px-3")}
+          className={cn(buttonVariants({ size: "sm" }), "h-10 gap-2 px-3")}
         >
           Live Demo
           <ExternalLink
