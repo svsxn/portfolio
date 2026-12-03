@@ -1,8 +1,28 @@
+import * as motion from "motion/react-client";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { AboutIntroduction } from "./introduction";
 import { AboutValues } from "./values";
 import { AboutPersonal } from "./personal";
 import { AboutBackground } from "./background";
+import { createRevealVariants } from "@/lib/motion/reveal";
+
+const introductionVariants = createRevealVariants({
+  y: 12,
+  delay: 0.12,
+  duration: 0.5,
+});
+
+const valuesVariants = createRevealVariants({
+  y: 16,
+  delay: 0.08,
+  duration: 0.5,
+});
+
+const personalVariants = createRevealVariants({
+  y: 18,
+  delay: 0.08,
+  duration: 0.55,
+});
 
 export default function About() {
   return (
@@ -25,10 +45,31 @@ export default function About() {
             titleId="about-title"
             description="During my final years of technical school, I wanted to learn beyond the classroom. A friend and I started building websites, turning our free time into hands-on experience."
           />
-          <AboutIntroduction />
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+            variants={introductionVariants}
+          >
+            <AboutIntroduction />
+          </motion.div>
         </div>
-        <AboutValues />
-        <AboutPersonal />
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={valuesVariants}
+        >
+          <AboutValues />
+        </motion.div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.25 }}
+          variants={personalVariants}
+        >
+          <AboutPersonal />
+        </motion.div>
       </div>
     </section>
   );
