@@ -7,7 +7,7 @@ import { FeaturedProjectPreview } from "./preview";
 const featuredVariants = createRevealVariants({
   y: 18,
   duration: 0.55,
-  delay: 0.75,
+  delay: 0.25,
 });
 
 export function FeaturedProject({ project }: { project: Project }) {
