@@ -7,17 +7,17 @@ type Props = {
 
 export function SkillsToolsWorkflowTools({ data }: Props) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="flex flex-wrap gap-2 sm:gap-4">
       {data.map((tool) => (
         <li
           key={tool.name}
-          className="flex items-center gap-2 rounded-md border border-primary/10 bg-primary/5 px-3 py-2"
+          className="flex items-center gap-2 rounded-md border border-primary/10 bg-primary/5 px-2.5 py-1.5"
         >
           <Image
             src={tool.icon}
             alt=""
-            width={20}
-            height={20}
+            width={22}
+            height={22}
             className="shrink-0"
           />
           <span className="text-xs">{tool.name}</span>
