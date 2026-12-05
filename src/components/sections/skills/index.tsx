@@ -2,9 +2,10 @@ import { SectionIntro } from "@/components/ui/section-intro";
 import { skillsContent } from "@/data/skills";
 import { SkillsCoreStack } from "./core-stack";
 import { SkillsCategories } from "./categories";
+import { SkillsToolsWorkflow } from "./tools-workflow";
 
 export default function Skills() {
-  const { header, coreStack, categories } = skillsContent;
+  const { header, coreStack, categories, toolsWorkflow } = skillsContent;
 
   return (
     <section
@@ -12,7 +13,7 @@ export default function Skills() {
       aria-labelledby="skills-title"
       className="relative isolate scroll-mt-12"
     >
-      <div className="relative z-10 mx-auto w-full max-w-6xl space-y-6 px-6 py-12 sm:py-16 lg:space-y-8 lg:py-20">
+      <div className="relative z-10 mx-auto w-full max-w-6xl space-y-3 px-6 py-12 sm:py-16 lg:space-y-4 lg:py-20">
         <SectionIntro
           eyebrow={header.eyebrow}
           title={
@@ -27,6 +28,7 @@ export default function Skills() {
         />
         <SkillsCoreStack data={coreStack} />
         <SkillsCategories data={categories} />
+        <SkillsToolsWorkflow data={toolsWorkflow} />
       </div>
     </section>
   );
