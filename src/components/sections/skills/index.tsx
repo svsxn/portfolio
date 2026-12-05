@@ -1,9 +1,10 @@
 import { SectionIntro } from "@/components/ui/section-intro";
 import { skillsContent } from "@/data/skills";
 import { SkillsCoreStack } from "./core-stack";
+import { SkillsCategories } from "./categories";
 
 export default function Skills() {
-  const { header, coreStack } = skillsContent;
+  const { header, coreStack, categories } = skillsContent;
 
   return (
     <section
@@ -25,6 +26,7 @@ export default function Skills() {
           description={header.paragraph}
         />
         <SkillsCoreStack data={coreStack} />
+        <SkillsCategories data={categories} />
       </div>
     </section>
   );
