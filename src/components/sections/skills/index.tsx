@@ -3,9 +3,11 @@ import { skillsContent } from "@/data/skills";
 import { SkillsCoreStack } from "./core-stack";
 import { SkillsCategories } from "./categories";
 import { SkillsToolsWorkflow } from "./tools-workflow";
+import { SkillsEngineeringExpertise } from "./engineering-expertise";
 
 export default function Skills() {
-  const { header, coreStack, categories, toolsWorkflow } = skillsContent;
+  const { header, coreStack, categories, toolsWorkflow, engineeringExpertise } =
+    skillsContent;
 
   return (
     <section
@@ -29,6 +31,7 @@ export default function Skills() {
         <SkillsCoreStack data={coreStack} />
         <SkillsCategories data={categories} />
         <SkillsToolsWorkflow data={toolsWorkflow} />
+        <SkillsEngineeringExpertise data={engineeringExpertise} />
       </div>
     </section>
   );

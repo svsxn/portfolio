@@ -1,7 +1,7 @@
 import type { SkillsContent } from "@/data/skills";
 
 type Props = {
-  data: SkillsContent["toolsWorkflow"];
+  data: Omit<SkillsContent["toolsWorkflow"], "tools">;
 };
 
 export function SkillsToolsWorkflowHeader({ data }: Props) {
