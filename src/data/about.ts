@@ -10,7 +10,6 @@ export const aboutContent = {
     paragraph:
       "We gradually landed our first clients and took on bigger projects. I started with backend development using Django and Supabase, then expanded into frontend development. Today, I enjoy the entire process of building a product — from database design and application logic to the final interface.",
   },
-
   values: [
     {
       title: "End-to-end development",

@@ -1,11 +1,6 @@
 import { aboutContent } from "@/data/about";
 import Image from "next/image";
 
-// export function AboutBackground() {
-//   return (
-
-// }
-
 export function AboutPersonal() {
   const { personal } = aboutContent;
   const Icon = personal.icon;

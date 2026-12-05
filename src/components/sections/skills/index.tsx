@@ -1,0 +1,31 @@
+import { SectionIntro } from "@/components/ui/section-intro";
+import { skillsContent } from "@/data/skills";
+import { SkillsCoreStack } from "./core-stack";
+
+export default function Skills() {
+  const { header, coreStack } = skillsContent;
+
+  return (
+    <section
+      id="skills"
+      aria-labelledby="skills-title"
+      className="relative isolate scroll-mt-12"
+    >
+      <div className="relative z-10 mx-auto w-full max-w-6xl space-y-6 px-6 py-12 sm:py-16 lg:space-y-8 lg:py-20">
+        <SectionIntro
+          eyebrow={header.eyebrow}
+          title={
+            <>
+              {header.title}
+              <br />
+              <span className="text-primary">{header.highlightedTitle}</span>
+            </>
+          }
+          titleId="skills-title"
+          description={header.paragraph}
+        />
+        <SkillsCoreStack data={coreStack} />
+      </div>
+    </section>
+  );
+}
