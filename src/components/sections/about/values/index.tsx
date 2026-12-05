@@ -16,7 +16,7 @@ export function AboutValues() {
       <h3 className="text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs">
         What matters to me
       </h3>
-      <div className="grid max-lg:divide-y lg:grid-cols-3 lg:divide-x">
+      <div className="grid max-lg:gap-4 lg:grid-cols-3 lg:divide-x">
         {aboutContent.values.map((value, index) => (
           <motion.div
             key={value.title}
@@ -27,7 +27,7 @@ export function AboutValues() {
               index,
               ...staggerOptions,
             })}
-            className="max-lg:py-5 first:max-lg:pt-0 last:max-lg:pb-0 lg:px-7 first:lg:pl-0 last:lg:pr-0"
+            className="lg:px-7 first:lg:pl-0 last:lg:pr-0"
           >
             <AboutValueItem value={value} />
           </motion.div>

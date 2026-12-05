@@ -6,7 +6,7 @@ export function AboutPersonal() {
   const Icon = personal.icon;
 
   return (
-    <div className="space-y-6 border-t pt-6 lg:space-y-8 lg:pt-8">
+    <div className="space-y-6 lg:space-y-8 lg:border-t lg:pt-8">
       <div className="relative isolate overflow-hidden rounded-2xl border bg-card p-4 sm:p-6">
         <div className="absolute -top-12 left-1/3 z-0 size-80 rounded-full bg-primary/13 blur-3xl" />
         <Image
@@ -25,7 +25,7 @@ export function AboutPersonal() {
               className="size-10 text-primary sm:size-12"
             />
           </div>
-          <div className="space-y-1 border-l pl-4 sm:pl-8">
+          <div className="space-y-1 sm:border-l sm:pl-8">
             <h3 className="text-lg font-semibold tracking-tight">
               {personal.title}
             </h3>
