@@ -7,7 +7,7 @@ export function AboutPersonal() {
 
   return (
     <div className="space-y-6 border-t pt-6 lg:space-y-8 lg:pt-8">
-      <div className="relative isolate overflow-hidden rounded-lg border bg-card p-4 sm:p-6">
+      <div className="relative isolate overflow-hidden rounded-2xl border bg-card p-4 sm:p-6">
         <div className="absolute -top-12 left-1/3 z-0 size-80 rounded-full bg-primary/13 blur-3xl" />
         <Image
           src="/guitar.png"
