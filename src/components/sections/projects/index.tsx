@@ -12,7 +12,7 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="relative isolate scroll-mt-24"
+      className="relative isolate scroll-mt-20"
     >
       <ProjectsBackground />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-12 sm:py-16 lg:py-20">
