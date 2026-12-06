@@ -1,11 +1,11 @@
-import type { SkillsContent } from "@/data/skills";
+import type { ToolkitContent } from "@/data/Toolkit";
 import { Check } from "lucide-react";
 
 type Props = {
-  data: SkillsContent["engineeringExpertise"]["columns"];
+  data: ToolkitContent["engineeringExpertise"]["columns"];
 };
 
-export function SkillsEngineeringExpertiseColumns({ data }: Props) {
+export function ToolkitEngineeringExpertiseColumns({ data }: Props) {
   return (
     <div className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-0">
       {data.map((column, index) => (

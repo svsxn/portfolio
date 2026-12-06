@@ -1,10 +1,10 @@
-import type { SkillsContent } from "@/data/skills";
+import type { ToolkitContent } from "@/data/Toolkit";
 
 type Props = {
-  data: Omit<SkillsContent["engineeringExpertise"], "columns">;
+  data: Omit<ToolkitContent["categories"][number], "technologies">;
 };
 
-export function SkillsEngineeringExpertiseHeader({ data }: Props) {
+export function ToolkitCategoryCardHeader({ data }: Props) {
   const Icon = data.icon;
 
   return (

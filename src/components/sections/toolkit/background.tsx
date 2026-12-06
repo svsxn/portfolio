@@ -1,4 +1,4 @@
-export function SkillsBackground() {
+export function ToolkitBackground() {
   return (
     <div
       aria-hidden="true"

@@ -1,10 +1,10 @@
-import type { SkillsContent } from "@/data/skills";
+import type { ToolkitContent } from "@/data/Toolkit";
 
 type Props = {
-  data: SkillsContent["categories"][number]["technologies"];
+  data: ToolkitContent["categories"][number]["technologies"];
 };
 
-export function SkillsCategoryCardTechnologies({ data }: Props) {
+export function ToolkitCategoryCardTechnologies({ data }: Props) {
   return (
     <ul className="flex flex-wrap gap-2">
       {data.map((technology) => (

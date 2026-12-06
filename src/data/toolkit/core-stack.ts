@@ -1,6 +1,6 @@
 import { Layers } from "lucide-react";
 
-export const skillsCoreStack = {
+export const ToolkitCoreStack = {
   title: "Core Stack",
   description: "The main technologies I rely on in most of my projects.",
   icon: Layers,

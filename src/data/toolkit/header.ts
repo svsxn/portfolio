@@ -1,4 +1,4 @@
-export const skillsHeader = {
+export const ToolkitHeader = {
   eyebrow: "My toolkit",
   title: "The tools behind",
   highlightedTitle: "the work.",

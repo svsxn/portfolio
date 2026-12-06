@@ -1,10 +1,10 @@
-import type { SkillsContent } from "@/data/skills";
+import type { ToolkitContent } from "@/data/Toolkit";
 
 type Props = {
-  data: Omit<SkillsContent["coreStack"], "technologies">;
+  data: Omit<ToolkitContent["coreStack"], "technologies">;
 };
 
-export function SkillsCoreStackHeader({ data }: Props) {
+export function ToolkitCoreStackHeader({ data }: Props) {
   const Icon = data.icon;
 
   return (

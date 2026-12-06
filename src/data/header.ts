@@ -6,7 +6,7 @@ type NavItem = {
 export const navItems = [
   { href: "#projects", label: "Projects" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
+  { href: "#toolkit", label: "My Toolkit" },
   { href: "#contact", label: "Contact" },
 ] satisfies NavItem[];
 

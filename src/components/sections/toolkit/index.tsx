@@ -1,11 +1,11 @@
 import * as motion from "motion/react-client";
 import { SectionIntro } from "@/components/ui/section-intro";
-import { skillsContent } from "@/data/skills";
-import { SkillsCoreStack } from "./core-stack";
-import { SkillsCategories } from "./categories";
-import { SkillsToolsWorkflow } from "./tools-workflow";
-import { SkillsEngineeringExpertise } from "./engineering-expertise";
-import { SkillsBackground } from "./background";
+import { ToolkitContent } from "@/data/toolkit";
+import { ToolkitCoreStack } from "./core-stack";
+import { ToolkitCategories } from "./categories";
+import { ToolkitToolsWorkflow } from "./tools-workflow";
+import { ToolkitEngineeringExpertise } from "./engineering-expertise";
+import { ToolkitBackground } from "./background";
 import { createRevealVariants } from "@/lib/motion/reveal";
 
 const viewport = {
@@ -31,17 +31,17 @@ const expertiseReveal = createRevealVariants({
   delay: 0.1,
 });
 
-export default function Skills() {
+export default function Toolkit() {
   const { header, coreStack, categories, toolsWorkflow, engineeringExpertise } =
-    skillsContent;
+    ToolkitContent;
 
   return (
     <section
-      id="skills"
-      aria-labelledby="skills-title"
+      id="toolkit"
+      aria-labelledby="toolkit-title"
       className="relative isolate scroll-mt-12"
     >
-      <SkillsBackground />
+      <ToolkitBackground />
       <div className="relative z-10 mx-auto w-full max-w-6xl space-y-3 px-6 py-12 sm:py-16 lg:space-y-4 lg:py-20">
         <SectionIntro
           eyebrow={header.eyebrow}
@@ -52,7 +52,7 @@ export default function Skills() {
               <span className="text-primary">{header.highlightedTitle}</span>
             </>
           }
-          titleId="skills-title"
+          titleId="toolkit-title"
           description={header.paragraph}
         />
         <motion.div
@@ -61,16 +61,16 @@ export default function Skills() {
           viewport={viewport}
           variants={coreStackReveal}
         >
-          <SkillsCoreStack data={coreStack} />
+          <ToolkitCoreStack data={coreStack} />
         </motion.div>
-        <SkillsCategories data={categories} />
+        <ToolkitCategories data={categories} />
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
           variants={toolsReveal}
         >
-          <SkillsToolsWorkflow data={toolsWorkflow} />
+          <ToolkitToolsWorkflow data={toolsWorkflow} />
         </motion.div>
         <motion.div
           initial="hidden"
@@ -78,7 +78,7 @@ export default function Skills() {
           viewport={viewport}
           variants={expertiseReveal}
         >
-          <SkillsEngineeringExpertise data={engineeringExpertise} />
+          <ToolkitEngineeringExpertise data={engineeringExpertise} />
         </motion.div>
       </div>
     </section>

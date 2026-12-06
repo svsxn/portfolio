@@ -1,13 +1,13 @@
 import * as motion from "motion/react-client";
-import type { SkillsContent } from "@/data/skills";
-import { SkillsCategoryCard } from "./card";
+import type { ToolkitContent } from "@/data/Toolkit";
+import { ToolkitCategoryCard } from "./card";
 import { createStaggerVariants } from "@/lib/motion/reveal";
 
 type Props = {
-  data: SkillsContent["categories"];
+  data: ToolkitContent["categories"];
 };
 
-export function SkillsCategories({ data }: Props) {
+export function ToolkitCategories({ data }: Props) {
   return (
     <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
       {data.map((category, index) => (
@@ -26,7 +26,7 @@ export function SkillsCategories({ data }: Props) {
             duration: 0.5,
           })}
         >
-          <SkillsCategoryCard data={category} />
+          <ToolkitCategoryCard data={category} />
         </motion.div>
       ))}
     </div>

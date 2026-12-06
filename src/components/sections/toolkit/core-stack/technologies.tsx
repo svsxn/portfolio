@@ -1,11 +1,11 @@
-import type { SkillsContent } from "@/data/skills";
+import type { ToolkitContent } from "@/data/Toolkit";
 import Image from "next/image";
 
 type Props = {
-  data: SkillsContent["coreStack"]["technologies"];
+  data: ToolkitContent["coreStack"]["technologies"];
 };
 
-export function SkillsCoreStackTechnologies({ data }: Props) {
+export function ToolkitCoreStackTechnologies({ data }: Props) {
   return (
     <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
       {data.map((technology) => (
