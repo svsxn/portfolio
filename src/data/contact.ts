@@ -15,6 +15,6 @@ export const socialLinks = [
     id: "instagram",
     name: "Instagram",
     icon: "/icons/socials/instagram.svg",
-    href: "https://instagram.com/magnucky",
+    href: "https://instagram.com/magnucki.dev",
   },
 ] as const;
