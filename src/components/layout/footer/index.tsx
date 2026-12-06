@@ -1,16 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
-import { socialLinks } from "@/data/contact";
-import { navItems } from "@/data/header";
 import { FooterBackground } from "./background";
+import { FooterNavigation } from "./navigation";
+import { FooterSocials } from "./socials";
+import { FooterBadge } from "./badge";
 
 export default function Footer() {
   return (
     <footer className="mt-32 border-t bg-card">
       <div className="relative isolate mx-auto flex h-full flex-col justify-between gap-10 px-6 py-8 md:max-w-6xl">
         <FooterBackground />
-        <div className="z-10 flex w-full justify-between">
+        <div className="z-10 flex w-full flex-col justify-between gap-y-8 md:flex-row">
           <div className="space-y-6">
             <div className="flex items-center gap-8">
               <Link
@@ -36,65 +37,15 @@ export default function Footer() {
                 </span>
               </div>
             </div>
-            <p className="max-w-98 text-muted-foreground">
-              I build modern web applications with a focus on reliability,
-              performance, and great user experience.
-            </p>
-            <div className="flex w-fit items-center gap-2 rounded-full border bg-background/85 px-4 py-2.5 text-xs font-medium text-foreground/90 shadow-xl backdrop-blur-md">
-              <span className="size-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_--alpha(var(--primary)/80%)]" />
-              <span className="whitespace-nowrap">
-                Available for freelance projects
-              </span>
-            </div>
+            <FooterBadge />
           </div>
-          <div className="flex gap-10">
-            <div className="flex flex-col gap-4">
-              <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                Navigation
-              </span>
-              <div className="flex flex-col gap-2 pr-8">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <Separator orientation="vertical" />
-            <div className="flex flex-col gap-4">
-              <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                Let&apos;s connect
-              </span>
-              <ul className="space-y-2">
-                {socialLinks.map((social) => (
-                  <li key={social.id}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex w-fit items-center gap-1.5 rounded-md border bg-background/70 px-3 py-2 text-xs font-medium text-muted-foreground transition-[color,border-color,background-color] duration-200 hover:border-primary/35 hover:bg-primary/10 hover:text-foreground"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mr-1 size-4 shrink-0 bg-current mask-contain mask-center mask-no-repeat transition-[background-color] duration-200 group-hover:bg-primary"
-                        style={{
-                          maskImage: `url("${social.icon}")`,
-                          WebkitMaskImage: `url("${social.icon}")`,
-                        }}
-                      />
-                      {social.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="flex h-fit gap-10">
+            <FooterNavigation />
+            <Separator aria-hidden="true" orientation="vertical" />
+            <FooterSocials />
           </div>
         </div>
-        <div className="flex justify-between border-t pt-6 text-xs text-muted-foreground">
+        <div className="flex flex-col justify-between gap-y-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row">
           <p>
             © {new Date().getFullYear()} Sebastian Magnucki. All rights
             reserved.

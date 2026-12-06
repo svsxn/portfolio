@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { navItems } from "@/data/header";
+import { navigationItems } from "@/data/header";
 
 export default function MobileNavigation() {
   return (
@@ -34,7 +34,7 @@ export default function MobileNavigation() {
             </SheetDescription>
           </SheetHeader>
           <nav aria-label="Mobile navigation" className="flex flex-col">
-            {navItems.map((item) => (
+            {navigationItems.map((item) => (
               <SheetClose
                 key={item.href}
                 nativeButton={false}
