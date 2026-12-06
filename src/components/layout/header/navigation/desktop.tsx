@@ -1,4 +1,4 @@
-import { navItems } from "@/data/header";
+import { navigationItems } from "@/data/header";
 import Link from "next/link";
 
 export function DesktopNavigation() {
@@ -7,7 +7,7 @@ export function DesktopNavigation() {
       aria-label="Main navigation"
       className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex"
     >
-      {navItems.map((item) => (
+      {navigationItems.map((item) => (
         <Link
           key={item.href}
           href={item.href}
