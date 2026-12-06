@@ -1,6 +1,6 @@
 import { Code2 } from "lucide-react";
 
-export const skillsToolsWorkflow = {
+export const ToolkitToolsWorkflow = {
   title: "Tools & Workflow",
   description: "Tools I use throughout the development process.",
   icon: Code2,

@@ -1,11 +1,11 @@
-import type { SkillsContent } from "@/data/skills";
+import type { ToolkitContent } from "@/data/toolkit";
 import Image from "next/image";
 
 type Props = {
-  data: SkillsContent["toolsWorkflow"]["tools"];
+  data: ToolkitContent["toolsWorkflow"]["tools"];
 };
 
-export function SkillsToolsWorkflowTools({ data }: Props) {
+export function ToolkitToolsWorkflowTools({ data }: Props) {
   return (
     <ul className="flex flex-wrap gap-2 sm:gap-4">
       {data.map((tool) => (

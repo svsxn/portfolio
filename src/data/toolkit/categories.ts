@@ -1,6 +1,6 @@
 import { Monitor, Database } from "lucide-react";
 
-export const skillsCategories = [
+export const ToolkitCategories = [
   {
     title: "Frontend & UI",
     description: "Languages, interface libraries and animations.",

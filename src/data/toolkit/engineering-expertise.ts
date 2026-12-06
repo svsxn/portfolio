@@ -1,6 +1,6 @@
 import { Box } from "lucide-react";
 
-export const skillsEngineeringExpertise = {
+export const ToolkitEngineeringExpertise = {
   title: "Engineering Expertise",
   description: "Beyond the tools — how I approach building software.",
   icon: Box,
