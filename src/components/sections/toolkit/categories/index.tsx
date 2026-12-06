@@ -1,5 +1,5 @@
 import * as motion from "motion/react-client";
-import type { ToolkitContent } from "@/data/Toolkit";
+import type { ToolkitContent } from "@/data/toolkit";
 import { ToolkitCategoryCard } from "./card";
 import { createStaggerVariants } from "@/lib/motion/reveal";
 

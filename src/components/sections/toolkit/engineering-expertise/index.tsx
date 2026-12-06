@@ -1,4 +1,4 @@
-import type { ToolkitContent } from "@/data/Toolkit";
+import type { ToolkitContent } from "@/data/toolkit";
 import { ToolkitEngineeringExpertiseHeader } from "./header";
 import { ToolkitEngineeringExpertiseColumns } from "./columns";
 

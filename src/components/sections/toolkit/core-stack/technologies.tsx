@@ -1,4 +1,4 @@
-import type { ToolkitContent } from "@/data/Toolkit";
+import type { ToolkitContent } from "@/data/toolkit";
 import Image from "next/image";
 
 type Props = {

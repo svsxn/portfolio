@@ -1,4 +1,4 @@
-import type { ToolkitContent } from "@/data/Toolkit";
+import type { ToolkitContent } from "@/data/toolkit";
 
 type Props = {
   data: ToolkitContent["categories"][number]["technologies"];
