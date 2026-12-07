@@ -19,7 +19,7 @@ export function FeaturedProject({ project }: { project: Project }) {
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
       variants={featuredVariants}
-      className="relative isolate mt-12 overflow-hidden rounded-3xl border border-primary/25 bg-card/60 px-4 py-5 shadow-2xl backdrop-blur-md sm:p-6 lg:p-8"
+      className="relative isolate mt-12 overflow-hidden rounded-3xl border border-primary/25 bg-card/60 px-4 py-5 shadow-md backdrop-blur-md sm:p-6 lg:p-8"
     >
       <FeaturedProjectBackground />
       <div className="relative z-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
