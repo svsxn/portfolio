@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 import { FooterBackground } from "./background";
-import { FooterNavigation } from "./navigation";
-import { FooterSocials } from "./socials";
 import { FooterBadge } from "./badge";
+import { FooterLinks } from "./links";
+import { FooterBottom } from "./bottom";
 
 export default function Footer() {
   return (
@@ -39,23 +39,9 @@ export default function Footer() {
             </div>
             <FooterBadge />
           </div>
-          <div className="flex h-fit gap-10">
-            <FooterNavigation />
-            <Separator aria-hidden="true" orientation="vertical" />
-            <FooterSocials />
-          </div>
+          <FooterLinks />
         </div>
-        <div className="flex flex-col justify-between gap-y-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} Sebastian Magnucki. All rights
-            reserved.
-          </p>
-          <div className="flex items-center gap-2">
-            <span>Privacy Policy</span>
-            <div className="size-1 rounded-full bg-muted-foreground" />
-            <span>Terms</span>
-          </div>
-        </div>
+        <FooterBottom />
       </div>
     </footer>
   );
