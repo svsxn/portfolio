@@ -35,7 +35,7 @@ export function HeroHighlights() {
               className="cursor-default"
             >
               <div className="flex items-center gap-2 opacity-70 transition-[opacity,color] hover:text-foreground hover:opacity-100">
-                <Image src={technology.icon} alt="" width={24} height={24} />
+                <Image src={technology.icon} alt="" width={20} height={20} />
                 <span className="text-nowrap">{technology.name}</span>
               </div>
             </motion.li>
