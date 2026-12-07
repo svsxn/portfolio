@@ -1,0 +1,41 @@
+<svg width="208" height="106" viewBox="0 0 208 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_83_50" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="208" height="106">
+<circle cx="138" cy="36" r="2" fill="#00A362"/>
+<circle cx="36" cy="36" r="2" fill="#00A362"/>
+<circle cx="2" cy="36" r="2" fill="#00A362"/>
+<circle cx="138" cy="70" r="2" fill="#00A362"/>
+<circle cx="36" cy="70" r="2" fill="#00A362"/>
+<circle cx="2" cy="70" r="2" fill="#00A362"/>
+<circle cx="138" cy="104" r="2" fill="#00A362"/>
+<circle cx="138" cy="2" r="2" fill="#00A362"/>
+<circle cx="36" cy="104" r="2" fill="#00A362"/>
+<circle cx="2" cy="104" r="2" fill="#00A362"/>
+<circle cx="36" cy="2" r="2" fill="#00A362"/>
+<circle cx="2" cy="2" r="2" fill="#00A362"/>
+<circle cx="172" cy="36" r="2" fill="#00A362"/>
+<circle cx="70" cy="36" r="2" fill="#00A362"/>
+<circle cx="172" cy="70" r="2" fill="#00A362"/>
+<circle cx="70" cy="70" r="2" fill="#00A362"/>
+<circle cx="172" cy="104" r="2" fill="#00A362"/>
+<circle cx="172" cy="2" r="2" fill="#00A362"/>
+<circle cx="70" cy="104" r="2" fill="#00A362"/>
+<circle cx="70" cy="2" r="2" fill="#00A362"/>
+<circle cx="206" cy="36" r="2" fill="#00A362"/>
+<circle cx="104" cy="36" r="2" fill="#00A362"/>
+<circle cx="206" cy="70" r="2" fill="#00A362"/>
+<circle cx="104" cy="70" r="2" fill="#00A362"/>
+<circle cx="206" cy="104" r="2" fill="#00A362"/>
+<circle cx="206" cy="2" r="2" fill="#00A362"/>
+<circle cx="104" cy="104" r="2" fill="#00A362"/>
+<circle cx="104" cy="2" r="2" fill="#00A362"/>
+</mask>
+<g mask="url(#mask0_83_50)">
+<ellipse cx="103.5" cy="52.5" rx="126.5" ry="98.5" fill="url(#paint0_radial_83_50)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_83_50" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(103.5 52.5) rotate(90) scale(98.5 126.5)">
+<stop stop-color="#00A362"/>
+<stop offset="0.870192" stop-color="#00A362" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
