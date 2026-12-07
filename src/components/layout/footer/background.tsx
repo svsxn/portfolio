@@ -12,7 +12,7 @@ export function FooterBackground() {
         alt=""
         width={208}
         height={106}
-        className="absolute right-0 bottom-32 w-32 opacity-60 sm:-right-8 sm:bottom-24"
+        className="absolute right-0 bottom-32 w-32 opacity-80 sm:-right-8 sm:bottom-24"
       />
     </div>
   );
