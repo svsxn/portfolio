@@ -34,8 +34,8 @@ export function HeroPortrait() {
         />
         <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-border ring-inset" />
       </TiltCard>
-      <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border bg-background/85 px-4 py-2.5 text-xs font-medium text-muted-foreground shadow-xl backdrop-blur-md">
-        <span className="size-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_--alpha(var(--primary)/80%)]" />
+      <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border bg-background/85 px-4 py-2.5 text-xs font-medium text-muted-foreground shadow-lg shadow-primary/20 backdrop-blur-md">
+        <span className="size-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px] shadow-primary/80" />
         <span className="whitespace-nowrap">
           Available for freelance projects
         </span>
