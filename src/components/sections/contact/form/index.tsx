@@ -8,7 +8,7 @@ type Props = {
 
 export function ContactForm({ action }: Props) {
   return (
-    <div className="rounded-2xl border border-border/70 bg-card/60 p-6 sm:p-8">
+    <div className="rounded-2xl border border-border/70 bg-card/60 p-6 shadow-md sm:p-8">
       <form action={action} className="space-y-6">
         <ContactFormHeader />
         <ContactFormFields />
