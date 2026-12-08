@@ -2,8 +2,6 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { FloatingGlow } from "../../motion/floating-glow";
-import { TiltCard } from "../../motion/tilt-card";
 import { createRevealVariants } from "@/lib/motion/reveal";
 
 const portraitVariants = createRevealVariants({
