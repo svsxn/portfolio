@@ -1,10 +1,12 @@
 import * as motion from "motion/react-client";
 import { SectionIntro } from "@/components/ui/section-intro";
-import { AboutIntroduction } from "./introduction";
 import { AboutValues } from "./values";
 import { AboutPersonal } from "./personal";
 import { AboutBackground } from "./background";
 import { createRevealVariants } from "@/lib/motion/reveal";
+import { AboutContent } from "@/data/about/index";
+import { AboutJourney } from "./journey";
+import { Separator } from "@/components/ui/separator";
 
 const introductionVariants = createRevealVariants({
   y: 12,
@@ -25,6 +27,8 @@ const personalVariants = createRevealVariants({
 });
 
 export default function About() {
+  const { header, journey } = AboutContent;
+
   return (
     <section
       id="about"
@@ -33,25 +37,27 @@ export default function About() {
     >
       <div className="relative z-10 mx-auto w-full max-w-6xl space-y-6 px-6 py-12 sm:py-16 lg:space-y-8 lg:py-20">
         <AboutBackground />
-        <div className="grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)]">
+        <div className="grid gap-8 lg:grid-cols-[auto_1px_minmax(0,1fr)] lg:gap-12">
           <SectionIntro
-            eyebrow="About me"
+            eyebrow={header.eyebrow}
             title={
               <>
-                Built from curiosity. Driven by{" "}
-                <span className="text-primary">the process.</span>
+                {header.title}
+                <br />
+                <span className="text-primary">{header.highlightedTitle}</span>
               </>
             }
             titleId="about-title"
-            description="During my final years of technical school, I wanted to learn beyond the classroom. A friend and I started building websites, turning our free time into hands-on experience."
+            description={header.description}
           />
+          <Separator orientation="vertical" />
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
             variants={introductionVariants}
           >
-            <AboutIntroduction />
+            <AboutJourney data={journey} />
           </motion.div>
         </div>
         <motion.div
