@@ -1,11 +1,11 @@
 import * as motion from "motion/react-client";
 import { SectionIntro } from "@/components/ui/section-intro";
-import { AboutValues } from "./values";
 import { AboutPersonal } from "./personal";
 import { AboutBackground } from "./background";
 import { createRevealVariants } from "@/lib/motion/reveal";
 import { AboutContent } from "@/data/about/index";
 import { AboutJourney } from "./journey";
+import { AboutApproach } from "./approach";
 
 const journeyVariants = createRevealVariants({
   y: 12,
@@ -24,7 +24,7 @@ const personalVariants = createRevealVariants({
 });
 
 export default function About() {
-  const { header, journey } = AboutContent;
+  const { header, journey, approach } = AboutContent;
 
   return (
     <section
@@ -62,7 +62,7 @@ export default function About() {
           viewport={{ once: true, amount: 0.2 }}
           variants={valuesVariants}
         >
-          <AboutValues />
+          <AboutApproach data={approach} />
         </motion.div>
         <motion.div
           initial="hidden"
