@@ -6,7 +6,7 @@ type Props = {
 
 export function AboutJourney({ data }: Props) {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 lg:mt-8 lg:border-l lg:py-4 lg:pl-12">
       <span className="text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs">
         {data.eyebrow}
       </span>

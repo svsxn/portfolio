@@ -37,7 +37,7 @@ export default function About() {
     >
       <div className="relative z-10 mx-auto w-full max-w-6xl space-y-6 px-6 py-12 sm:py-16 lg:space-y-8 lg:py-20">
         <AboutBackground />
-        <div className="grid gap-8 lg:grid-cols-[auto_1px_minmax(0,1fr)] lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)]">
           <SectionIntro
             eyebrow={header.eyebrow}
             title={
@@ -50,7 +50,6 @@ export default function About() {
             titleId="about-title"
             description={header.description}
           />
-          <Separator orientation="vertical" />
           <motion.div
             initial="hidden"
             whileInView="visible"
