@@ -14,9 +14,7 @@ export function ToolkitCategoryCardHeader({ data }: Props) {
       </div>
       <div className="flex min-w-0 flex-col gap-0.5">
         <h3 className="font-semibold">{data.title}</h3>
-        <p className="truncate text-[13px] text-muted-foreground">
-          {data.description}
-        </p>
+        <p className="text-[13px] text-muted-foreground">{data.description}</p>
       </div>
     </div>
   );
