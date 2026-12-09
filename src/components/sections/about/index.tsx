@@ -1,6 +1,5 @@
 import * as motion from "motion/react-client";
 import { SectionIntro } from "@/components/ui/section-intro";
-import { AboutValues } from "./values";
 import { AboutPersonal } from "./personal";
 import { AboutBackground } from "./background";
 import { createRevealVariants } from "@/lib/motion/reveal";
