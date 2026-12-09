@@ -1,7 +1,16 @@
+import * as motion from "motion/react-client";
+import { createStaggerVariants } from "@/lib/motion/reveal";
 import type { AboutContent } from "@/data/about/index";
 
 type Props = {
   data: AboutContent["journey"];
+};
+
+const staggerOptions = {
+  stagger: 0.12,
+  y: 14,
+  duration: 0.45,
+  delay: 0.25,
 };
 
 export function AboutJourney({ data }: Props) {
@@ -10,11 +19,17 @@ export function AboutJourney({ data }: Props) {
       <span className="text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs">
         {data.eyebrow}
       </span>
-
       <ul className="relative ml-1 grid auto-rows-fr grid-cols-[1rem_max-content_minmax(0,1fr)] gap-y-5">
-        {data.timeline.map((item) => (
-          <li
+        {data.timeline.map((item, index) => (
+          <motion.li
             key={item.title}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+            variants={createStaggerVariants({
+              index,
+              ...staggerOptions,
+            })}
             className="group relative col-span-3 grid grid-cols-subgrid gap-x-7 after:absolute after:top-3 after:h-[calc(100%+1.25rem)] after:w-0.5 after:bg-primary/50 after:content-[''] last:after:hidden"
           >
             <div className="flex justify-center">
@@ -31,7 +46,7 @@ export function AboutJourney({ data }: Props) {
                 {item.description}
               </p>
             </div>
-          </li>
+          </motion.li>
         ))}
       </ul>
     </div>

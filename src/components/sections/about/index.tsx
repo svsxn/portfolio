@@ -6,23 +6,20 @@ import { AboutBackground } from "./background";
 import { createRevealVariants } from "@/lib/motion/reveal";
 import { AboutContent } from "@/data/about/index";
 import { AboutJourney } from "./journey";
-import { Separator } from "@/components/ui/separator";
 
-const introductionVariants = createRevealVariants({
+const journeyVariants = createRevealVariants({
   y: 12,
-  delay: 0.12,
   duration: 0.5,
+  delay: 0.2,
 });
 
 const valuesVariants = createRevealVariants({
   y: 16,
-  delay: 0.08,
   duration: 0.5,
 });
 
 const personalVariants = createRevealVariants({
   y: 18,
-  delay: 0.08,
   duration: 0.55,
 });
 
@@ -54,7 +51,7 @@ export default function About() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
-            variants={introductionVariants}
+            variants={journeyVariants}
           >
             <AboutJourney data={journey} />
           </motion.div>
