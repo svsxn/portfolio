@@ -14,6 +14,7 @@ export const ToolkitCategories = [
       "Radix UI",
       "Framer Motion",
       "Motion",
+      "Recharts",
     ],
   },
   {

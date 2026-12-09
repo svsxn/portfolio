@@ -8,7 +8,7 @@ type Props = {
 
 export function ToolkitCoreStack({ data }: Props) {
   return (
-    <article className="space-y-4 rounded-2xl border border-primary/25 bg-card p-4 sm:space-y-5 sm:p-5">
+    <article className="space-y-4 rounded-2xl border border-primary/40 bg-card p-4 sm:space-y-5 sm:p-5">
       <ToolkitCoreStackHeader data={data} />
       <ToolkitCoreStackTechnologies data={data.technologies} />
     </article>
