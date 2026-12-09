@@ -11,7 +11,7 @@ export function ToolkitCoreStackTechnologies({ data }: Props) {
       {data.map((technology) => (
         <li
           key={technology.name}
-          className="flex items-center gap-3 rounded-lg border border-primary/15 bg-primary/5 px-3 py-2 sm:gap-4"
+          className="flex items-center gap-3 rounded-lg border border-primary/10 bg-primary/5 px-3 py-2 sm:gap-4"
         >
           <Image
             src={technology.icon}

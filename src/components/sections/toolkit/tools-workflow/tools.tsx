@@ -11,7 +11,7 @@ export function ToolkitToolsWorkflowTools({ data }: Props) {
       {data.map((tool) => (
         <li
           key={tool.name}
-          className="flex items-center gap-2 rounded-md border border-primary/10 bg-primary/5 px-2.5 py-1.5"
+          className="flex items-center gap-2 rounded-md border border-primary/10 bg-primary/5 py-1.5 pr-3.5 pl-3"
         >
           <Image
             src={tool.icon}
