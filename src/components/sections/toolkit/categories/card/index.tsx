@@ -8,7 +8,7 @@ type Props = {
 
 export function ToolkitCategoryCard({ data }: Props) {
   return (
-    <article className="space-y-3 rounded-2xl border border-primary/10 bg-card p-4 sm:space-y-4 sm:p-5">
+    <article className="h-full space-y-3 rounded-2xl border border-primary/10 bg-card p-4 sm:space-y-4 sm:p-5">
       <ToolkitCategoryCardHeader data={data} />
       <ToolkitCategoryCardTechnologies data={data.technologies} />
     </article>
