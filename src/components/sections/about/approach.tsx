@@ -16,11 +16,16 @@ const staggerOptions = {
 export function AboutApproach({ data }: Props) {
   return (
     <div className="space-y-6 border-t pt-6 lg:space-y-8 lg:pt-8">
-      <div className="flex flex-col gap-2">
-        <span className="text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs">
-          {data.eyebrow}
-        </span>
-        <h3 className="text-4xl font-bold">{data.title}</h3>
+      <div className="flex flex-col max-lg:gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-2">
+          <span className="text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs">
+            {data.eyebrow}
+          </span>
+          <h3 className="text-4xl font-bold">{data.title}</h3>
+        </div>
+        <p className="max-w-116 text-[15px] text-muted-foreground lg:border-l lg:pl-12">
+          {data.description}
+        </p>
       </div>
       <div className="grid max-lg:gap-4 lg:grid-cols-[repeat(3,minmax(min-content,1fr))] lg:divide-x">
         {data.principles.map((item, index) => (
