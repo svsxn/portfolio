@@ -24,7 +24,7 @@ const personalVariants = createRevealVariants({
 });
 
 export default function About() {
-  const { header, journey, approach } = AboutContent;
+  const { header, journey, approach, personal } = AboutContent;
 
   return (
     <section
@@ -70,7 +70,7 @@ export default function About() {
           viewport={{ once: true, amount: 0.25 }}
           variants={personalVariants}
         >
-          <AboutPersonal />
+          <AboutPersonal data={personal} />
         </motion.div>
       </div>
     </section>
