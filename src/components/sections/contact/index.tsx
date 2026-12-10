@@ -7,19 +7,15 @@ import { createRevealVariants } from "@/lib/motion/reveal";
 import { ContactAvailabilityBadge } from "./availability-badge";
 
 const availabilityVariants = createRevealVariants({
-  delay: 0.34,
   y: 10,
-  duration: 0.45,
+  delay: 0.2,
 });
 
 const socialLinksVariants = createRevealVariants({
-  delay: 0.44,
   y: 10,
-  duration: 0.45,
 });
 
 const formVariants = createRevealVariants({
-  delay: 0.16,
   y: 18,
   duration: 0.55,
 });
