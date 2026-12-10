@@ -21,6 +21,6 @@ export const technologies = {
   },
   recharts: {
     name: "Recharts",
-    icon: "/icons/technologies/postgresql.svg",
+    icon: "/icons/technologies/recharts.svg",
   },
 } satisfies Record<TechnologyKey, Technology>;
