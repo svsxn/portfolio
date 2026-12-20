@@ -26,7 +26,7 @@ export function ProjectCard({ project }: Props) {
             src={project.image}
             alt={`${project.title} project preview`}
             fill
-            sizes="(min-width: 1200px) 500px, (min-width: 640px) 50vw, 100vw"
+            unoptimized
             className="object-cover transition duration-500 group-hover:scale-[1.025]"
           />
         </div>
