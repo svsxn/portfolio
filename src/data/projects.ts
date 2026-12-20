@@ -24,7 +24,7 @@ export const projects = [
     techStack: ["nextjs", "typescript", "recharts"],
     highlights: [],
     status: "Demo · Sample data",
-    liveUrl: "https://metricly-demo.spicybobcat65.chatgpt.site/dashboard/",
+    liveUrl: "https://metricly-sm.vercel.app/dashboard",
   },
   {
     title: "NAYA · Body Modified",
