@@ -3,7 +3,7 @@ export const projects = [
     title: "Ewa Bonusiak · Mediation",
     description:
       "A Polish-language website for a mediator. It explains what mediation can help with, answers common questions, and makes it easy to get in touch.",
-    image: "/projects/ewa-bonusiak.webp",
+    image: "/projects/ewa-bonusiak-hd.webp",
     year: "2026",
     role: "Design & Development",
     techStack: ["nextjs", "typescript", "tailwind"],
@@ -18,7 +18,7 @@ export const projects = [
     title: "Metricly",
     description:
       "An interactive analytics dashboard demo for exploring business metrics and trends with sample data.",
-    image: "/projects/metricly.webp",
+    image: "/projects/metricly-hd.webp",
     year: "2026",
     role: "Design & Development",
     techStack: ["nextjs", "typescript", "recharts"],
@@ -30,7 +30,7 @@ export const projects = [
     title: "NAYA · Body Modified",
     description:
       "A piercing studio website concept with a layered hero, bold typography, and a distinct visual identity.",
-    image: "/projects/naya.webp",
+    image: "/projects/naya-hd.webp",
     year: "2026",
     role: "Design & Development",
     techStack: ["nextjs", "typescript", "tailwind"],
