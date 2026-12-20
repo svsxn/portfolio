@@ -6,7 +6,13 @@ import { ProjectCardActions } from "./actions";
 type Props = {
   project: Pick<
     Project,
-    "title" | "description" | "image" | "techStack" | "liveUrl" | "githubUrl"
+    | "title"
+    | "description"
+    | "image"
+    | "techStack"
+    | "status"
+    | "liveUrl"
+    | "githubUrl"
   >;
 };
 
@@ -18,15 +24,20 @@ export function ProjectCard({ project }: Props) {
         <div className="relative aspect-16/10 overflow-hidden rounded-xl bg-background/60">
           <Image
             src={project.image}
-            alt={`${project.title} application preview`}
+            alt={`${project.title} project preview`}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1200px) 500px, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-500 group-hover:scale-[1.025]"
           />
         </div>
         <h3 className="mt-2 text-lg font-bold tracking-[-0.035em]">
           {project.title}
         </h3>
+        {project.status && (
+          <span className="self-start rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            {project.status}
+          </span>
+        )}
         <p className="line-clamp-3 min-h-16 text-sm text-muted-foreground">
           {project.description}
         </p>
