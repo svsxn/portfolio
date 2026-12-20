@@ -6,6 +6,7 @@ type Project = {
   role: string;
   techStack: TechnologyKey[];
   highlights: string[];
+  status?: string;
   liveUrl?: string;
   githubUrl?: string;
 };

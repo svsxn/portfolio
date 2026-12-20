@@ -24,7 +24,7 @@ export function FeaturedProjectActions({ liveUrl, githubUrl }: Props) {
           rel="noopener noreferrer"
           className={primaryClassName}
         >
-          Live Demo
+          Visit website
           <ExternalLinkIcon
             aria-hidden="true"
             strokeWidth={2.5}

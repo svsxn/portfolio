@@ -2,7 +2,6 @@ import { projects } from "@/data/projects";
 import { ProjectsBackground } from "./background";
 import { FeaturedProject } from "./featured";
 import { ProjectGrid } from "./project-grid";
-import { ProjectsCTA } from "./cta";
 import { SectionIntro } from "@/components/ui/section-intro";
 
 export default function Projects() {
@@ -20,12 +19,10 @@ export default function Projects() {
           eyebrow="Selected work"
           title="Selected Projects"
           titleId="projects-title"
-          description="A focused selection of web applications built with Next.js, Supabase,
-        TypeScript, and scalable product architecture."
+          description="A selection of websites and web apps I’ve designed and built."
         />
         <FeaturedProject project={featuredProject} />
         <ProjectGrid projects={otherProjects} />
-        <ProjectsCTA />
       </div>
     </section>
   );
