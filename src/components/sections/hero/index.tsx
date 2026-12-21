@@ -9,7 +9,7 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative isolate scroll-mt-18"
+      className="relative isolate"
     >
       <HeroBackground />
       <div className="mx-auto flex min-h-[min(100svh-73px,58rem)] max-w-6xl flex-col justify-center px-6 pt-[clamp(1.5rem,4.5svh,2.5rem)] pb-8 md:min-h-[min(100svh-73px,90vw,58rem)] md:pt-16 md:pb-10">

@@ -49,7 +49,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} h-full antialiased motion-safe:scroll-smooth`}
+      className={`${inter.variable} h-full scroll-pt-20 antialiased motion-safe:scroll-smooth`}
     >
       <body className="min-h-full">
         <a
@@ -61,7 +61,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="relative flex min-h-svh flex-col overflow-x-clip">
             <Header />
-            <main id="main" tabIndex={-1} className="flex-1 scroll-mt-18">
+            <main id="main" tabIndex={-1} className="flex-1">
               {children}
             </main>
             <Footer />

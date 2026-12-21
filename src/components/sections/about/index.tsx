@@ -8,7 +8,7 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="mx-auto max-w-6xl scroll-mt-20 space-y-12 px-6 py-12 sm:py-16 lg:space-y-16 lg:py-20"
+      className="mx-auto max-w-6xl space-y-12 px-6 py-12 sm:py-16 lg:space-y-16 lg:py-20"
     >
       <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-20">
         <div>

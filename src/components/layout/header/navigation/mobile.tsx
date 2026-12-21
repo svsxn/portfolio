@@ -47,7 +47,7 @@ export function MobileNavigation({ current }: { current: string }) {
         role="group"
         aria-label="Mobile navigation"
         popover="auto"
-        className="fixed inset-auto top-20 right-4 m-0 max-h-[calc(100dvh-6rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto overscroll-contain rounded-3xl border bg-card p-3 text-card-foreground shadow-xl motion-safe:open:animate-in motion-safe:open:fade-in motion-safe:open:slide-in-from-top-2 sm:right-6"
+        className="fixed inset-auto top-20 right-4 m-0 max-h-[calc(100dvh-6rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto overscroll-contain rounded-3xl border bg-card p-3 text-card-foreground shadow-xl motion-safe:open:animate-in motion-safe:open:fade-in motion-safe:open:slide-in-from-top-2 sm:right-6 landscape:grid-cols-2 landscape:open:grid"
       >
         {navigationItems.map(({ label, href, icon: Icon }) => (
           <a
@@ -67,7 +67,7 @@ export function MobileNavigation({ current }: { current: string }) {
             )}
           </a>
         ))}
-        <div className="mt-2 flex border-t pt-2">
+        <div className="col-span-full mt-2 flex border-t pt-2">
           {externalLinks.map(({ label, href }) => (
             <a
               key={href}

@@ -20,7 +20,7 @@ export function ContactFormFields({ previous, showError }: Props) {
     </p>
   );
   const inputStyle =
-    "h-12 scroll-mt-24 rounded-xl border-muted-foreground/75 bg-background px-3";
+    "h-12 scroll-mt-4 rounded-xl border-muted-foreground/75 bg-background px-3";
   function field(name: "name" | "email" | "message") {
     return {
       id: name,
@@ -68,7 +68,7 @@ export function ContactFormFields({ previous, showError }: Props) {
           }
           minLength={10}
           maxLength={5000}
-          className="max-h-80 min-h-36 resize-y scroll-mt-24 rounded-xl border-muted-foreground/75 bg-background p-3"
+          className="max-h-80 min-h-36 resize-y scroll-mt-4 rounded-xl border-muted-foreground/75 bg-background p-3"
         />
         {invalid === "message" ? (
           feedback

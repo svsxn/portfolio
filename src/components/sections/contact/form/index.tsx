@@ -54,7 +54,7 @@ export function ContactForm() {
         role="status"
         tabIndex={-1}
         aria-atomic="true"
-        className="scroll-mt-24 rounded-xl text-sm font-medium outline-ring empty:sr-only has-[span]:sr-only"
+        className="scroll-mt-4 rounded-xl text-sm font-medium outline-ring empty:sr-only has-[span]:sr-only"
       >
         {pending && <span className="sr-only">Sending message…</span>}
         {showFeedback && state.status === "sent" && (

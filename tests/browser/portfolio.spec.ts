@@ -126,3 +126,36 @@ test.describe("mobile", () => {
       await expect(field).toHaveValue("");
   });
 });
+
+test("reverse tabbing keeps contact links below the sticky header", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  const header = page.getByRole("banner");
+  const link = page.locator("#contact nav a").last();
+  await page.getByLabel("Your name").focus();
+  await link.evaluate((element) =>
+    window.scrollBy(0, element.getBoundingClientRect().top),
+  );
+  await page.keyboard.press("Shift+Tab");
+  await expect(link).toBeFocused();
+  await expect
+    .poll(async () => {
+      const bounds = await header.boundingBox();
+      const target = await link.boundingBox();
+      return bounds && target && target.y >= bounds.y + bounds.height;
+    })
+    .toBe(true);
+});
+
+test("landscape navigation fits without scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.getByRole("button", { name: "Navigation menu" }).click();
+  const menu = page.getByRole("group", { name: "Mobile navigation" });
+  await expect(menu).toBeVisible();
+  expect(
+    await menu.evaluate(
+      (element) => element.scrollHeight <= element.clientHeight,
+    ),
+  ).toBe(true);
+});
