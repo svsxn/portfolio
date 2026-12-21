@@ -2,6 +2,7 @@ import { AudioLines } from "lucide-react";
 import * as motion from "motion/react-client";
 import Image from "next/image";
 import { createRevealVariants } from "@/lib/motion/reveal";
+import { GuitarStrings } from "./guitar-strings";
 
 const guitarReveal = createRevealVariants({ y: 24, duration: 0.7 });
 
@@ -17,10 +18,10 @@ export function AboutPersonal() {
           A guitar within reach.
         </h3>
         <p className="mt-3 max-w-lg leading-relaxed text-pretty text-emerald-50/85">
-          When I close my editor, I’m usually listening to rock, grunge, or
-          blues. I’m learning to play guitar, too. Getting a tricky riff right
-          takes patience and a lot of practice.
+          I’m learning to play my favorite rock, grunge and blues riffs. I built
+          these six strings with JavaScript.
         </p>
+        <GuitarStrings />
       </div>
       <div
         aria-hidden="true"
@@ -34,7 +35,7 @@ export function AboutPersonal() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           variants={guitarReveal}
-          className="absolute top-2 -right-[3%] w-[96%] md:top-auto md:-right-[6%] md:-bottom-[16%] md:w-[105%] lg:w-[110%]"
+          className="absolute top-2 -right-[3%] w-[96%] md:top-auto md:-right-[6%] md:-bottom-[5%] md:w-[110%] lg:-bottom-[10%] lg:w-[122%]"
         >
           <Image
             src="/guitar.png"

@@ -35,7 +35,15 @@ export function ProjectPreview({ project, featured }: Props) {
           sizes={sizes}
           className="h-auto w-[84%] rounded-lg shadow-[0_12px_30px_-8px_#0005] ring-1 ring-black/10 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.035] max-lg:max-w-[88svh] sm:rounded-xl"
         />
-        <span className="absolute right-3 bottom-3 grid size-10 place-items-center rounded-full border bg-card text-foreground shadow-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground sm:right-4 sm:bottom-4">
+        <span className="absolute right-3 bottom-3 flex h-10 items-center rounded-full border bg-card px-3 text-foreground shadow-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:bg-primary group-focus-visible:text-primary-foreground sm:right-4 sm:bottom-4">
+          <span
+            aria-hidden="true"
+            className="grid grid-cols-[0fr] text-xs font-semibold group-focus-visible:grid-cols-[1fr] motion-safe:transition-[grid-template-columns] motion-safe:duration-300 [@media(hover:hover)]:group-hover:grid-cols-[1fr]"
+          >
+            <span className="overflow-hidden">
+              <span className="pr-2">Preview</span>
+            </span>
+          </span>
           <Expand aria-hidden="true" className="size-4" />
         </span>
       </Dialog.Trigger>

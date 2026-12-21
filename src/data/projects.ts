@@ -17,7 +17,7 @@ export const projects = [
   {
     title: "Ewa Bonusiak",
     description:
-      "A Polish-language site where people can explore mediation services in Rzeszów and request a consultation.",
+      "I built a Polish-language site for a mediator in Rzeszów. Visitors can see how mediation works and request a first conversation with Ewa.",
     image: "/projects/ewa-bonusiak.webp",
     imageHeight: 1200,
     imageAlt:
@@ -37,7 +37,7 @@ export const projects = [
   {
     title: "Metricly",
     description:
-      "An interactive dashboard for exploring revenue, customer growth and churn using sample data.",
+      "I built Metricly to explore how recurring revenue changes as a product gains users. The demo runs on sample data.",
     image: "/projects/metricly.webp",
     imageHeight: 1008,
     imageAlt:
@@ -60,7 +60,7 @@ export const projects = [
   {
     title: "NAYA · Body Modified",
     description:
-      "A piercing studio website concept that pairs oversized lettering with black-and-white photography.",
+      "I layered oversized pink type over black-and-white photography to give this piercing studio concept a poster-like feel.",
     image: "/projects/naya-hd.webp",
     imageHeight: 1200,
     imageAlt:
