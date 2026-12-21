@@ -1,23 +1,26 @@
+import Image from "next/image";
 import { techStack } from "@/data/hero";
 import { technologies } from "@/data/technologies";
-import Image from "next/image";
 
 export function HeroHighlights() {
   return (
-    <div className="mt-2 sm:mt-14 lg:mt-16">
-      <p className="text-xs font-bold tracking-[0.24em] text-foreground/80 uppercase">
+    <div className="mt-9 flex flex-col items-center gap-4 border-t pt-6 md:mt-14 md:flex-row md:gap-8 md:pt-8 lg:gap-14">
+      <p className="shrink-0 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
         Tech stack
       </p>
-      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm text-muted-foreground">
-        {techStack.map((technologyKey) => {
-          const technology = technologies[technologyKey];
-
+      <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs font-medium text-foreground/80 sm:text-sm md:flex-1 md:justify-between lg:text-base">
+        {techStack.map((key) => {
+          const technology = technologies[key];
           return (
-            <li key={technologyKey} className="cursor-default">
-              <div className="flex items-center gap-2 transition-colors hover:text-foreground">
-                <Image src={technology.icon} alt="" width={20} height={20} />
-                <span className="text-nowrap">{technology.name}</span>
-              </div>
+            <li key={key} className="flex items-center gap-2">
+              <Image
+                src={technology.icon}
+                alt=""
+                width={24}
+                height={24}
+                className={`size-5 lg:size-6 ${key === "nextjs" ? "dark:invert" : ""}`}
+              />
+              {technology.name}
             </li>
           );
         })}

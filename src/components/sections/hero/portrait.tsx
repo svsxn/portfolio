@@ -1,25 +1,30 @@
 import Image from "next/image";
+import styles from "./hero.module.css";
 
 export function HeroPortrait() {
   return (
-    <div className="relative mx-auto w-38 shrink-0 sm:w-32 lg:mx-0 lg:ml-auto lg:w-full lg:max-w-107.5">
-      <div className="relative aspect-square overflow-hidden rounded-full border border-border bg-card shadow-[0_0_0_12px_--alpha(var(--foreground)/2%),0_40px_120px_--alpha(var(--background)/55%)]">
+    <div className="relative mx-auto w-[clamp(6.5rem,18svh,10rem)] md:w-[82%]">
+      <div aria-hidden="true" className={styles.orbit}>
+        <span />
+        <span />
+      </div>
+      <div className="relative aspect-square overflow-hidden rounded-full bg-card ring-4 ring-background/80">
         <Image
           src="/portrait.jpg"
-          alt="Portrait of Sebastian Magnucki"
+          alt="Sebastian Magnucki"
           fill
           preload
-          sizes="(min-width: 1024px) 430px, (min-width: 640px) 128px, 152px"
-          className="object-cover transition-transform duration-700 motion-safe:hover:scale-[1.025]"
+          sizes="(min-width: 1152px) 400px, (min-width: 768px) 37vw, 160px"
+          className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]"
         />
-        <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-border ring-inset" />
       </div>
-      <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border bg-background/85 px-4 py-2.5 text-xs font-medium text-muted-foreground shadow-xl shadow-primary/10 backdrop-blur-md">
-        <span className="size-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px] shadow-primary/80" />
-        <span className="whitespace-nowrap">
-          Available for freelance projects
-        </span>
-      </div>
+      <p className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-primary/20 bg-card px-4 py-2 text-xs font-medium whitespace-nowrap shadow-lg shadow-primary/10 md:py-3 md:text-sm">
+        <span
+          aria-hidden="true"
+          className="size-2 rounded-full bg-primary ring-4 ring-primary/15"
+        />
+        Available for freelance work
+      </p>
     </div>
   );
 }

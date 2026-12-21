@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 
@@ -9,11 +9,14 @@ export function PrimaryButton() {
       href="#projects"
       className={cn(
         buttonVariants({ size: "lg" }),
-        "group h-11 border-none px-7 font-bold shadow-[0_0_0_1px_--alpha(var(--foreground)/8%),0_18px_40px_--alpha(var(--primary)/18%)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_--alpha(var(--foreground)/10%),0_25px_60px_--alpha(var(--primary)/30%)] sm:h-12 dark:hover:brightness-110",
+        "group h-12 gap-2 px-3 font-semibold shadow-lg shadow-primary/15 transition-all duration-200 motion-safe:hover:-translate-y-0.5 sm:px-6",
       )}
     >
-      View Projects
-      <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
+      View projects
+      <ArrowDown
+        aria-hidden="true"
+        className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5"
+      />
     </Link>
   );
 }

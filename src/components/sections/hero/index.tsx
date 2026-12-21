@@ -8,22 +8,19 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative isolate scroll-mt-18 overflow-visible"
+      aria-labelledby="hero-title"
+      className="relative isolate scroll-mt-18"
     >
       <HeroBackground />
-      <div className="mx-auto grid min-h-[calc(100svh-72px)] w-full max-w-6xl grid-cols-1 content-center items-center gap-y-7 px-6 pt-8 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-x-8 lg:gap-y-5">
-        <div className="lg:col-start-1 lg:row-start-1">
-          <HeroCopy />
-        </div>
-        <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-center">
+      <div className="mx-auto flex min-h-[min(100svh-73px,58rem)] max-w-6xl flex-col justify-center px-6 pt-[clamp(1.5rem,4.5svh,2.5rem)] pb-8 md:min-h-[min(100svh-73px,90vw,58rem)] md:pt-16 md:pb-10">
+        <div className="grid items-center gap-10 max-md:justify-items-center md:flex-1 md:grid-cols-[1.2fr_1fr] md:gap-8">
+          <div className="max-md:row-start-2 max-md:text-center">
+            <HeroCopy />
+            <HeroActions />
+          </div>
           <HeroPortrait />
         </div>
-        <div className="motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in motion-safe:slide-in-from-bottom-2 lg:col-start-1 lg:row-start-2">
-          <HeroActions />
-        </div>
-        <div className="lg:col-start-1 lg:row-start-3">
-          <HeroHighlights />
-        </div>
+        <HeroHighlights />
       </div>
     </section>
   );
