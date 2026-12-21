@@ -1,8 +1,13 @@
 import { expect, test } from "@playwright/test";
+import { checkAccessibility } from "./accessibility";
 import { projects } from "../../src/data/projects";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
+});
+
+test("desktop accessibility", async ({ page }) => {
+  await checkAccessibility(page, "Homepage");
 });
 
 test("desktop links select each section and the footer returns to the top", async ({
@@ -47,6 +52,7 @@ test("project previews open by keyboard and return focus on Escape", async ({
     await expect
       .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
+    await checkAccessibility(page, `Preview ${title}`);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
@@ -60,6 +66,10 @@ test.describe("mobile", () => {
     hasTouch: true,
   });
 
+  test("mobile accessibility", async ({ page }) => {
+    await checkAccessibility(page, "Homepage");
+  });
+
   test("the menu dismisses on Escape and closes after navigation", async ({
     page,
   }) => {
@@ -67,6 +77,7 @@ test.describe("mobile", () => {
     const menu = page.getByRole("group", { name: "Mobile navigation" });
     await trigger.press("Enter");
     await expect(menu).toBeVisible();
+    await checkAccessibility(page, "Open navigation");
     await page.keyboard.press("Tab");
     await expect(menu.getByRole("link", { name: "Projects" })).toBeFocused();
     await page.keyboard.press("Escape");
@@ -95,6 +106,7 @@ test.describe("mobile", () => {
     await submit.tap();
     await expect(message).toHaveAttribute("aria-invalid", "true");
     await expect(message).toBeFocused();
+    await checkAccessibility(page, "Message validation");
 
     const draft = "Can we discuss a new project?";
     await message.fill(draft);
@@ -103,11 +115,13 @@ test.describe("mobile", () => {
     await expect(name).toHaveValue("Test Visitor");
     await expect(email).toHaveValue("reject@example.com");
     await expect(message).toHaveValue(draft);
+    await checkAccessibility(page, "Delivery failure");
 
     await email.fill("visitor@example.com");
     await submit.tap();
     await expect(status).toContainText("Message sent");
     await expect(status).toBeFocused();
+    await checkAccessibility(page, "Delivery confirmation");
     for (const field of [name, email, message])
       await expect(field).toHaveValue("");
   });
