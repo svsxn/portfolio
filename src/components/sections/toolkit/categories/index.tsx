@@ -12,6 +12,7 @@ export function ToolkitCategories({ data }: Props) {
     <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
       {data.map((category, index) => (
         <motion.div
+          data-reveal
           key={category.title}
           initial="hidden"
           whileInView="visible"

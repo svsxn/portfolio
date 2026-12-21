@@ -1,33 +1,16 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { createRevealVariants } from "@/lib/motion/reveal";
-
-const portraitVariants = createRevealVariants({
-  y: 16,
-  duration: 0.55,
-  delay: 0.18,
-});
 
 export function HeroPortrait() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <motion.div
-      variants={portraitVariants}
-      initial={shouldReduceMotion ? false : "hidden"}
-      animate="visible"
-      className="relative mx-auto w-38 shrink-0 sm:w-32 lg:mx-0 lg:ml-auto lg:w-full lg:max-w-107.5"
-    >
+    <div className="relative mx-auto w-38 shrink-0 sm:w-32 lg:mx-0 lg:ml-auto lg:w-full lg:max-w-107.5">
       <div className="relative aspect-square overflow-hidden rounded-full border border-border bg-card shadow-[0_0_0_12px_--alpha(var(--foreground)/2%),0_40px_120px_--alpha(var(--background)/55%)]">
         <Image
           src="/portrait.jpg"
           alt="Portrait of Sebastian Magnucki"
           fill
-          priority
-          sizes="(min-width: 1024px) 430px, 128px"
-          className="object-cover transition-transform duration-700 hover:scale-[1.025]"
+          preload
+          sizes="(min-width: 1024px) 430px, (min-width: 640px) 128px, 152px"
+          className="object-cover transition-transform duration-700 motion-safe:hover:scale-[1.025]"
         />
         <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-border ring-inset" />
       </div>
@@ -37,6 +20,6 @@ export function HeroPortrait() {
           Available for freelance projects
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 }

@@ -12,6 +12,7 @@ const ctaVariants = createRevealVariants({
 export function ProjectsCTA() {
   return (
     <motion.div
+      data-reveal
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}

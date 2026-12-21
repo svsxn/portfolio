@@ -17,6 +17,7 @@ export function FooterSocials() {
           <li key={social.id}>
             <a
               href={social.href}
+              aria-label={social.name}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex size-8 items-center justify-center rounded-md border bg-background/70 text-xs font-medium transition-[border-color,background-color] duration-200 hover:border-primary/35 hover:bg-primary/10"

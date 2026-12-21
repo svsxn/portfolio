@@ -6,8 +6,8 @@ import { externalLinks } from "@/data/header";
 
 export function HeaderActions() {
   return (
-    <div className="flex items-center gap-4">
-      <div className="flex gap-2">
+    <div className="flex items-center gap-2 sm:gap-4">
+      <div className="flex gap-1 sm:gap-2">
         {externalLinks.map((item) => (
           <a
             key={item.href}

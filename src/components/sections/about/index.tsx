@@ -48,6 +48,7 @@ export default function About() {
             description={header.description}
           />
           <motion.div
+            data-reveal
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
@@ -57,6 +58,7 @@ export default function About() {
           </motion.div>
         </div>
         <motion.div
+          data-reveal
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
@@ -65,6 +67,7 @@ export default function About() {
           <AboutApproach data={approach} />
         </motion.div>
         <motion.div
+          data-reveal
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.25 }}

@@ -15,6 +15,7 @@ export function ProjectGrid({ projects }: Props) {
     <ul className="mt-6 grid gap-6 sm:grid-cols-2">
       {projects.map((project) => (
         <motion.li
+          data-reveal
           key={project.title}
           initial="hidden"
           whileInView="visible"

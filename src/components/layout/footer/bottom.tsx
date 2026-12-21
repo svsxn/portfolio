@@ -4,11 +4,6 @@ export function FooterBottom() {
       <p>
         © {new Date().getFullYear()} Sebastian Magnucki. All rights reserved.
       </p>
-      <div className="flex items-center gap-2">
-        <span>Privacy Policy</span>
-        <div className="size-1 rounded-full bg-muted-foreground" />
-        <span>Terms</span>
-      </div>
     </div>
   );
 }
