@@ -1,0 +1,114 @@
+import { expect, test } from "@playwright/test";
+import { projects } from "../../src/data/projects";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+
+test("desktop links select each section and the footer returns to the top", async ({
+  page,
+}) => {
+  const header = page.getByRole("banner");
+  for (const id of ["projects", "about", "toolkit", "contact"]) {
+    const link = header.locator(`a[href="#${id}"]:visible`);
+    await link.click();
+    await expect(page).toHaveURL(`/#${id}`);
+    await expect(link).toHaveAttribute("aria-current", "location");
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
+
+  await page.getByRole("link", { name: "Back to top", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+});
+
+test("the selected theme survives a reload and can be switched back", async ({
+  page,
+}) => {
+  const toggle = page.getByRole("button", { name: "Toggle theme" });
+  const root = page.locator("html");
+  await expect(root).toHaveClass(/\blight\b/);
+  await toggle.click();
+  await expect(root).toHaveClass(/\bdark\b/);
+  await page.reload();
+  await expect(root).toHaveClass(/\bdark\b/);
+  await toggle.click();
+  await expect(root).toHaveClass(/\blight\b/);
+});
+
+test("project previews open by keyboard and return focus on Escape", async ({
+  page,
+}) => {
+  for (const { title, imageAlt } of projects) {
+    const trigger = page.getByLabel(`Preview ${title}`, { exact: true });
+    await trigger.press("Enter");
+    const dialog = page.getByRole("dialog", { name: title });
+    await expect(dialog).toBeVisible();
+    const image = dialog.getByRole("img", { name: imageAlt });
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  }
+});
+
+test.describe("mobile", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+
+  test("the menu dismisses on Escape and closes after navigation", async ({
+    page,
+  }) => {
+    const trigger = page.getByRole("button", { name: "Navigation menu" });
+    const menu = page.getByRole("group", { name: "Mobile navigation" });
+    await trigger.press("Enter");
+    await expect(menu).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(menu.getByRole("link", { name: "Projects" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await trigger.tap();
+    await menu.getByRole("link", { name: "About" }).tap();
+    await expect(menu).toBeHidden();
+    await expect(page.locator("#about")).toBeInViewport();
+  });
+
+  test("contact validation, failed delivery and successful retry preserve the right fields", async ({
+    page,
+  }) => {
+    const form = page.getByRole("form", { name: "Project inquiry" });
+    const name = form.getByLabel("Your name");
+    const email = form.getByLabel("Email address");
+    const message = form.getByLabel("Message", { exact: true });
+    const submit = form.getByRole("button", { name: "Send message" });
+    const status = form.getByRole("status");
+
+    await submit.tap();
+    await expect(name).toBeFocused();
+    await name.fill("Test Visitor");
+    await email.fill("reject@example.com");
+    await message.fill(" ".repeat(10));
+    await submit.tap();
+    await expect(message).toHaveAttribute("aria-invalid", "true");
+    await expect(message).toBeFocused();
+
+    const draft = "Can we discuss a new project?";
+    await message.fill(draft);
+    await submit.tap();
+    await expect(status).toContainText("couldn’t confirm delivery");
+    await expect(name).toHaveValue("Test Visitor");
+    await expect(email).toHaveValue("reject@example.com");
+    await expect(message).toHaveValue(draft);
+
+    await email.fill("visitor@example.com");
+    await submit.tap();
+    await expect(status).toContainText("Message sent");
+    await expect(status).toBeFocused();
+    for (const field of [name, email, message])
+      await expect(field).toHaveValue("");
+  });
+});

@@ -30,6 +30,22 @@ pnpm build
 Run `pnpm start` after a successful build to preview the site locally.
 Vercel deploys `main` to [magnucki.vercel.app](https://magnucki.vercel.app).
 
+## Browser tests
+
+GitHub Actions runs Playwright against a production build on every pull request
+and push to `main`. To run the same checks locally, install Chromium once and
+run the suite.
+
+```sh
+pnpm exec playwright install --with-deps --only-shell chromium
+pnpm test:e2e
+```
+
+The suite builds the site with placeholder email settings and starts its own
+server on port 3100. A server-side mock simulates delivery and rejection.
+Run `pnpm build` again before previewing with your own contact settings.
+Set `CHROMIUM_PATH` to use an existing Chromium executable.
+
 ## Typography
 
 Inter is bundled with its [SIL Open Font License](src/app/fonts/Inter-LICENSE.txt).
