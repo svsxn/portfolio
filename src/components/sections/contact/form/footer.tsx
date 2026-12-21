@@ -1,22 +1,27 @@
-import { Lock, Send } from "lucide-react";
+import { LoaderCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function ContactFormFooter() {
+export function ContactFormFooter({ pending }: { pending: boolean }) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <Button
         type="submit"
-        className="group h-11 w-full font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_4px_20px_-4px] hover:shadow-primary/40"
+        disabled={pending}
+        className="h-12 w-full font-semibold"
       >
-        Send message
-        <Send
-          aria-hidden="true"
-          className="ml-1 size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
-        />
+        {pending ? "Sending…" : "Send message"}
+        {pending ? (
+          <LoaderCircle
+            aria-hidden="true"
+            className="motion-safe:animate-spin"
+          />
+        ) : (
+          <Send aria-hidden="true" />
+        )}
       </Button>
-      <p className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Lock aria-hidden="true" className="size-3.5 shrink-0" />
-        Your information is never shared with third parties.
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        Your details go to Sebastian via Resend for a reply. Please don’t
+        include sensitive information.
       </p>
     </div>
   );
