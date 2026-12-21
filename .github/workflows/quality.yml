@@ -49,3 +49,16 @@ jobs:
 
       - name: Build production site and run browser tests
         run: pnpm test:e2e
+
+      - name: Check mobile performance and SEO
+        id: lighthouse
+        run: pnpm test:lighthouse
+
+      - name: Save failed Lighthouse reports
+        if: failure() && steps.lighthouse.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/lhr-*.html
+          include-hidden-files: true
+          retention-days: 7

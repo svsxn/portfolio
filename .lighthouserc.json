@@ -1,0 +1,33 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "pnpm start -H 127.0.0.1 -p 3100",
+      "url": ["http://127.0.0.1:3100/"],
+      "numberOfRuns": 3,
+      "settings": {
+        "onlyCategories": ["performance", "seo"]
+      }
+    },
+    "assert": {
+      "includePassedAssertions": true,
+      "assertions": {
+        "categories:performance": [
+          "error",
+          { "minScore": 0.9, "aggregationMethod": "median" }
+        ],
+        "categories:seo": [
+          "error",
+          { "minScore": 1, "aggregationMethod": "pessimistic" }
+        ],
+        "largest-contentful-paint": [
+          "error",
+          { "maxNumericValue": 2500, "aggregationMethod": "median" }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          { "maxNumericValue": 0.1, "aggregationMethod": "median" }
+        ]
+      }
+    }
+  }
+}
