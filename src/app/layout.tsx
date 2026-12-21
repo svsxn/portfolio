@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { siteUrl } from "@/data/site";
 import { ThemeProvider } from "../components/theme/theme-provider";
 import { Header } from "../components/layout/header";
 import Footer from "../components/layout/footer";
@@ -11,29 +12,32 @@ const inter = localFont({
   weight: "100 900",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://magnucki.vercel.app"),
-  alternates: { canonical: "/" },
-  title: {
-    default: "Sebastian Magnucki | Full-Stack Developer",
-    template: "%s | Sebastian Magnucki",
+const title = "Sebastian Magnucki | Full-Stack Developer";
+const description =
+  "Explore Sebastian Magnucki’s websites, dashboards and custom web apps built with Next.js, TypeScript and Supabase. Get in touch about freelance work.";
+const images = [
+  {
+    url: "/social.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Sebastian Magnucki, full-stack developer specializing in Next.js and Supabase",
   },
-  description:
-    "Full-stack developer building performant web applications with Next.js, React, TypeScript, and Supabase.",
+];
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
+  title: { default: title, template: "%s | Sebastian Magnucki" },
+  description,
   openGraph: {
-    title: "Sebastian Magnucki | Full-Stack Developer",
-    description:
-      "Full-stack developer building performant web applications with Next.js, React, TypeScript, and Supabase.",
-    url: "https://magnucki.vercel.app",
+    title,
+    description,
+    url: siteUrl,
     siteName: "Sebastian Magnucki",
     type: "website",
+    images,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sebastian Magnucki | Full-Stack Developer",
-    description:
-      "Full-stack developer building performant web applications with Next.js, React, TypeScript, and Supabase.",
-  },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function RootLayout({

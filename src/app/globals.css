@@ -162,10 +162,9 @@
   }
 }
 
-/* Motion renders hidden styles inline before hydration. */
+/* Reset scroll animation offsets when motion or scripting is disabled. */
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   [data-reveal] {
-    opacity: 1 !important;
     transform: none !important;
   }
 }
