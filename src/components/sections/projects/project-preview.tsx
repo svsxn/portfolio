@@ -25,7 +25,7 @@ export function ProjectPreview({ project, featured }: Props) {
         nativeButton={false}
         render={<a href={image} onClick={(event) => event.preventDefault()} />}
         aria-label={`Preview ${title}`}
-        className={`group relative flex aspect-[1.55] cursor-zoom-in items-center justify-center overflow-hidden bg-linear-to-br focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-foreground ${palettes[palette]} ${featured ? "lg:col-start-2 lg:row-start-1 lg:aspect-auto lg:py-9" : ""}`}
+        className={`group relative flex aspect-[1.55] cursor-zoom-in items-center justify-center overflow-hidden bg-linear-to-br focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-foreground max-lg:max-h-[70svh] max-lg:w-full ${palettes[palette]} ${featured ? "lg:col-start-2 lg:row-start-1 lg:aspect-auto lg:py-9" : ""}`}
       >
         <Image
           src={image}
@@ -33,7 +33,7 @@ export function ProjectPreview({ project, featured }: Props) {
           width={1920}
           height={imageHeight}
           sizes={sizes}
-          className="h-auto w-[84%] rounded-lg shadow-[0_12px_30px_-8px_#0005] ring-1 ring-black/10 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.035] sm:rounded-xl"
+          className="h-auto w-[84%] rounded-lg shadow-[0_12px_30px_-8px_#0005] ring-1 ring-black/10 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.035] max-lg:max-w-[88svh] sm:rounded-xl"
         />
         <span className="absolute right-3 bottom-3 grid size-10 place-items-center rounded-full border bg-card text-foreground shadow-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground sm:right-4 sm:bottom-4">
           <Expand aria-hidden="true" className="size-4" />

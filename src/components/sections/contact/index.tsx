@@ -14,7 +14,7 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-20 border-t bg-linear-to-br from-primary/6 via-primary/2 to-transparent"
+      className="border-t bg-linear-to-br from-primary/6 via-primary/2 to-transparent"
     >
       <div className="mx-auto grid max-w-6xl gap-7 px-6 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-20">
         <div>

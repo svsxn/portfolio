@@ -8,7 +8,7 @@ export default function Toolkit() {
     <section
       id="toolkit"
       aria-labelledby="toolkit-title"
-      className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12 sm:py-16 lg:py-20"
+      className="mx-auto max-w-6xl px-6 py-12 sm:py-16 lg:py-20"
     >
       <Eyebrow label="My toolkit" />
       <h2
