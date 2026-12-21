@@ -1,25 +1,18 @@
-import Link from "next/link";
 import { Logo } from "../logo";
-import { DesktopNavigation } from "./navigation/desktop";
-import { HeaderActions } from "./actions";
-import MobileNavigation from "./navigation/mobile";
+import { Navigation } from "./navigation";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="relative mx-auto flex h-18 w-full max-w-6xl items-center justify-between px-6">
-        <Link
+    <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a
           href="#hero"
           aria-label="Sebastian Magnucki, back to top"
-          className="transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="flex min-h-11 shrink-0 items-center rounded-md transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <Logo className="w-[62px]" />
-        </Link>
-        <div className="flex items-center gap-3 sm:gap-8 lg:gap-12">
-          <DesktopNavigation />
-          <HeaderActions />
-          <MobileNavigation />
-        </div>
+          <Logo className="w-13 sm:w-15" />
+        </a>
+        <Navigation />
       </div>
     </header>
   );
