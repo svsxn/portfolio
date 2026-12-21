@@ -3,6 +3,10 @@ export const technologies = {
     name: "Next.js",
     icon: "/icons/technologies/nextjs.svg",
   },
+  react: {
+    name: "React",
+    icon: "/icons/technologies/react.svg",
+  },
   typescript: {
     name: "TypeScript",
     icon: "/icons/technologies/typescript.svg",
