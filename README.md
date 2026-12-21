@@ -17,14 +17,17 @@ Open [localhost:3000](http://localhost:3000). Edit the homepage in
 
 ## Production checks
 
+[Verify portfolio](.github/workflows/quality.yml) runs these checks on every
+pull request and push to `main`. It uses the frozen lockfile and needs no secrets.
+
 ```sh
-pnpm test
 pnpm lint
-pnpm exec tsc --noEmit
+pnpm typecheck
+pnpm test
 pnpm build
-pnpm start
 ```
 
+Run `pnpm start` after a successful build to preview the site locally.
 Vercel deploys `main` to [magnucki.vercel.app](https://magnucki.vercel.app).
 
 ## Typography
