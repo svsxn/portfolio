@@ -9,14 +9,19 @@ export function HeroPortrait() {
         <span />
       </div>
       <div className="relative aspect-square overflow-hidden rounded-full bg-card ring-4 ring-background/80">
-        <Image
-          src="/portrait.jpg"
-          alt="Sebastian Magnucki"
-          fill
-          preload
-          sizes="(min-width: 1152px) 400px, (min-width: 768px) 37vw, 160px"
-          className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]"
-        />
+        <div
+          className={`${styles.portrait} relative size-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]`}
+        >
+          <Image
+            src="/portrait.png"
+            alt="Sebastian Magnucki"
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 1152px) 400px, (min-width: 768px) 37vw, 160px"
+            className="object-cover"
+          />
+        </div>
       </div>
       <p className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-primary/20 bg-card px-4 py-2 text-xs font-medium whitespace-nowrap shadow-lg shadow-primary/10 md:py-3 md:text-sm">
         <span

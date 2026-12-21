@@ -87,3 +87,14 @@
     transform: rotate(-35deg) scale(0.9);
   }
 }
+
+/* Paint only the backdrop so a missing mask leaves the original photo visible. */
+@supports (mask-image: url("")) {
+  :global(html:not(.dark)) .portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(at 45% 35%, white, #b4d9d0);
+    mask: url("./portrait-mask.webp") center / cover no-repeat;
+  }
+}
