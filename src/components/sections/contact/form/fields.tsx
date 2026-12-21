@@ -3,63 +3,80 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-export function ContactFormFields({ state }: { state: ContactState }) {
-  const previous = state.status === "error" ? state : undefined;
+type Props = {
+  previous?: Extract<ContactState, { status: "error" }>;
+  showError: boolean;
+};
+
+export function ContactFormFields({ previous, showError }: Props) {
+  const invalid = showError ? previous?.field : undefined;
+  const feedback = (
+    <p
+      id="contact-error"
+      role="alert"
+      className="text-sm font-medium text-red-700 dark:text-red-300"
+    >
+      {previous?.error}
+    </p>
+  );
+  const inputStyle =
+    "h-12 scroll-mt-24 rounded-xl border-muted-foreground/75 bg-background px-3";
   function field(name: "name" | "email" | "message") {
-    const invalid = previous?.field === name;
     return {
       id: name,
       name,
+      required: true,
       defaultValue: previous?.values[name] ?? "",
-      "aria-invalid": invalid,
-      "aria-describedby": invalid ? "contact-error" : undefined,
+      "aria-invalid": invalid === name,
+      "aria-describedby": invalid === name ? "contact-error" : undefined,
     };
   }
 
   return (
-    <div className="space-y-5">
-      <div className="space-y-2">
+    <div className="grid gap-5 sm:grid-cols-2">
+      <div className="min-w-0 space-y-2.5">
         <Label htmlFor="name">Your name</Label>
         <Input
           {...field("name")}
           type="text"
-          placeholder="John Doe"
           autoComplete="name"
-          required
           maxLength={100}
-          className="h-11 border-muted-foreground/75 bg-background"
+          pattern=".*\S.*"
+          title="Enter your name"
+          className={inputStyle}
         />
+        {invalid === "name" && feedback}
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="email">Your email</Label>
+      <div className="min-w-0 space-y-2.5">
+        <Label htmlFor="email">Email address</Label>
         <Input
           {...field("email")}
           type="email"
-          placeholder="john@example.com"
           autoComplete="email"
-          required
           maxLength={254}
-          className="h-11 border-muted-foreground/75 bg-background"
+          className={inputStyle}
         />
+        {invalid === "email" && feedback}
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="message">Your message</Label>
+      <div className="space-y-2.5 sm:col-span-2">
+        <Label htmlFor="message">Message</Label>
         <Textarea
           {...field("message")}
-          placeholder="Tell me about your project…"
+          placeholder="What can I help with?"
           aria-describedby={
-            previous?.field === "message"
-              ? "message-hint contact-error"
-              : "message-hint"
+            invalid === "message" ? "contact-error" : "message-hint"
           }
-          required
           minLength={10}
           maxLength={5000}
-          className="min-h-32 resize-y border-muted-foreground/75 bg-background"
+          className="max-h-80 min-h-36 resize-y scroll-mt-24 rounded-xl border-muted-foreground/75 bg-background p-3"
         />
-        <p id="message-hint" className="text-xs text-muted-foreground">
-          10 to 5,000 characters
-        </p>
+        {invalid === "message" ? (
+          feedback
+        ) : (
+          <p id="message-hint" className="text-xs text-muted-foreground">
+            10 to 5,000 characters
+          </p>
+        )}
       </div>
     </div>
   );

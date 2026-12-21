@@ -7,7 +7,7 @@ export function ContactFormFooter({ pending }: { pending: boolean }) {
       <Button
         type="submit"
         disabled={pending}
-        className="h-12 w-full font-semibold"
+        className="h-12 w-full rounded-xl font-semibold"
       >
         {pending ? "Sending…" : "Send message"}
         {pending ? (
@@ -20,8 +20,8 @@ export function ContactFormFooter({ pending }: { pending: boolean }) {
         )}
       </Button>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Your details go to Sebastian via Resend for a reply. Please don’t
-        include sensitive information.
+        I use Resend to receive your message. Please don’t include sensitive
+        information.
       </p>
     </div>
   );
