@@ -18,7 +18,7 @@ export function FeaturedProjectPreview({ image, title }: Props) {
           src={image}
           alt={`${title} application preview`}
           fill
-          unoptimized
+          sizes="(min-width: 1152px) 554px, (min-width: 1024px) calc(55vw - 82px), (min-width: 640px) calc(100vw - 100px), calc(100vw - 84px)"
           className="object-cover"
         />
       </div>

@@ -3,7 +3,7 @@ import { ContactFormFooter } from "./footer";
 import ContactFormHeader from "./header";
 
 type Props = {
-  action?: (formData: FormData) => void | Promise<void>;
+  action: (formData: FormData) => void | Promise<void>;
 };
 
 export function ContactForm({ action }: Props) {

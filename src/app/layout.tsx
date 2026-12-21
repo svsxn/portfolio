@@ -13,6 +13,7 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://magnucki.vercel.app"),
+  alternates: { canonical: "/" },
   title: {
     default: "Sebastian Magnucki | Full-Stack Developer",
     template: "%s | Sebastian Magnucki",
@@ -44,13 +45,21 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} h-full scroll-smooth antialiased`}
+      className={`${inter.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="min-h-full">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="relative flex min-h-svh flex-col overflow-x-clip">
             <Header />
-            <main className="flex-1">{children}</main>
+            <main id="main" tabIndex={-1} className="flex-1 scroll-mt-18">
+              {children}
+            </main>
             <Footer />
           </div>
         </ThemeProvider>

@@ -22,6 +22,7 @@ export function AboutJourney({ data }: Props) {
       <ul className="relative ml-1 grid auto-rows-fr grid-cols-[1rem_max-content_minmax(0,1fr)] gap-y-5">
         {data.timeline.map((item, index) => (
           <motion.li
+            data-reveal
             key={item.title}
             initial="hidden"
             whileInView="visible"

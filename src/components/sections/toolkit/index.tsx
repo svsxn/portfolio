@@ -56,6 +56,7 @@ export default function Toolkit() {
           description={header.paragraph}
         />
         <motion.div
+          data-reveal
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -65,6 +66,7 @@ export default function Toolkit() {
         </motion.div>
         <ToolkitCategories data={categories} />
         <motion.div
+          data-reveal
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -73,6 +75,7 @@ export default function Toolkit() {
           <ToolkitToolsWorkflow data={toolsWorkflow} />
         </motion.div>
         <motion.div
+          data-reveal
           initial="hidden"
           whileInView="visible"
           viewport={viewport}

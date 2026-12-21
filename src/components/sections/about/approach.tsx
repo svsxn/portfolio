@@ -27,9 +27,10 @@ export function AboutApproach({ data }: Props) {
           {data.description}
         </p>
       </div>
-      <div className="grid max-lg:gap-4 lg:grid-cols-[repeat(3,minmax(min-content,1fr))] lg:divide-x">
+      <div className="grid grid-cols-1 max-lg:gap-4 lg:grid-cols-3 lg:divide-x">
         {data.principles.map((item, index) => (
           <motion.article
+            data-reveal
             key={item.title}
             initial="hidden"
             whileInView="visible"
@@ -38,9 +39,9 @@ export function AboutApproach({ data }: Props) {
               index,
               ...staggerOptions,
             })}
-            className="space-y-1 lg:space-y-2 lg:px-7 first:lg:pl-0 last:lg:pr-0"
+            className="space-y-1 lg:space-y-2 lg:px-5 first:lg:pl-0 last:lg:pr-0 xl:px-7"
           >
-            <div className="flex items-center gap-4 whitespace-nowrap">
+            <div className="flex items-center gap-2 sm:gap-4">
               <span className="text-4xl font-light text-primary">
                 0{index + 1}
               </span>
@@ -49,7 +50,7 @@ export function AboutApproach({ data }: Props) {
                 {item.title}
               </h4>
             </div>
-            <p className="w-0 min-w-full text-[15px] text-muted-foreground">
+            <p className="text-[15px] text-muted-foreground">
               {item.description}
             </p>
           </motion.article>
