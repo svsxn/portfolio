@@ -1,16 +1,3 @@
-type Project = {
-  title: string;
-  description: string;
-  image: string;
-  year: string;
-  role: string;
-  techStack: TechnologyKey[];
-  highlights: string[];
-  status?: string;
-  liveUrl?: string;
-  githubUrl?: string;
-};
-
 type Link = {
   name: string;
   href: string;
@@ -18,12 +5,7 @@ type Link = {
 };
 
 type TechnologyKey =
-  | "nextjs"
-  | "typescript"
-  | "tailwind"
-  | "supabase"
-  | "postgres"
-  | "recharts";
+  "nextjs" | "typescript" | "tailwind" | "supabase" | "postgres" | "recharts";
 
 type Technology = {
   name: string;

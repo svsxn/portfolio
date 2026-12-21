@@ -1,12 +1,9 @@
 import { projects } from "@/data/projects";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { ProjectsBackground } from "./background";
-import { FeaturedProject } from "./featured";
-import { ProjectGrid } from "./project-grid";
-import { SectionIntro } from "@/components/ui/section-intro";
+import { ProjectCard } from "./project-card";
 
 export default function Projects() {
-  const [featuredProject, ...otherProjects] = projects;
-
   return (
     <section
       id="projects"
@@ -14,15 +11,26 @@ export default function Projects() {
       className="relative isolate scroll-mt-20"
     >
       <ProjectsBackground />
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-12 sm:py-16 lg:py-20">
-        <SectionIntro
-          eyebrow="Selected work"
-          title="Selected Projects"
-          titleId="projects-title"
-          description="A selection of websites and web apps I’ve designed and built."
-        />
-        <FeaturedProject project={featuredProject} />
-        <ProjectGrid projects={otherProjects} />
+      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16 lg:py-20">
+        <Eyebrow label="Portfolio" />
+        <h2
+          id="projects-title"
+          className="text-4xl font-bold tracking-[-0.045em] sm:text-5xl lg:text-6xl"
+        >
+          Selected projects
+          <span aria-hidden="true" className="text-primary">
+            .
+          </span>
+        </h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:mt-12">
+          {projects.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              featured={index === 0}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
