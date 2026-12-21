@@ -4,11 +4,22 @@ import styles from "./hero.module.css";
 export function HeroPortrait() {
   return (
     <div className="relative mx-auto w-[clamp(6.5rem,18svh,10rem)] md:w-[82%]">
-      <div aria-hidden="true" className={styles.orbit}>
-        <span />
-        <span />
-      </div>
-      <div className="relative aspect-square overflow-hidden rounded-full bg-card ring-4 ring-background/80">
+      <svg
+        aria-hidden="true"
+        className={styles.strings}
+        viewBox="0 0 1200 620"
+        fill="none"
+        stroke="currentColor"
+      >
+        {Array.from({ length: 6 }, (_, index) => (
+          <path
+            key={index}
+            vectorEffect="non-scaling-stroke"
+            d={`M0 ${270 + index * 58} C220 ${665 - index * 64} 340 ${70 + index * 56} 560 310 S824 ${660 - index * 78} 1200 ${30 + index * 42}`}
+          />
+        ))}
+      </svg>
+      <div className="relative aspect-square overflow-hidden rounded-full bg-card ring-1 ring-primary/35 ring-offset-6 ring-offset-background md:ring-offset-10">
         <div
           className={`${styles.portrait} relative size-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]`}
         >

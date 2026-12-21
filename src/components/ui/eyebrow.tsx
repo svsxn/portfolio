@@ -1,31 +1,19 @@
-type Props = {
-  label: string;
-  detail?: string;
-  showDot?: boolean;
-};
-
-export function Eyebrow({ label, detail, showDot = true }: Props) {
+export function Eyebrow({ label }: { label: string }) {
   return (
-    <p className="mb-2 flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:gap-3 sm:text-xs md:mb-7">
-      {showDot && (
-        <span
-          aria-hidden="true"
-          className="size-2 shrink-0 rounded-full bg-primary shadow-[0_0_18px_--alpha(var(--primary)/90%)]"
-        />
-      )}
-      <span className="text-primary">{label}</span>
-      {detail && (
-        <>
-          <span
-            aria-hidden="true"
-            className="hidden h-3.5 w-px shrink-0 bg-border sm:block"
-          />
-
-          <span className="hidden text-muted-foreground sm:inline">
-            {detail}
-          </span>
-        </>
-      )}
+    <p className="mb-2 flex items-center gap-2.5 text-[0.68rem] font-bold tracking-[0.22em] text-primary uppercase sm:text-xs md:mb-7">
+      <svg
+        aria-hidden="true"
+        width="23"
+        height="16"
+        viewBox="0 0 23 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      >
+        <path d="M1 7v2 M5 4v8 M9 1v14 M13 5v6 M17 3v10 M21 7v2" />
+      </svg>
+      {label}
     </p>
   );
 }

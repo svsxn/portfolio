@@ -9,92 +9,86 @@
   );
 }
 
-.backdrop::after {
-  content: "";
+.strings {
   position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, currentColor 1px, transparent 1px),
-    linear-gradient(to bottom, currentColor 1px, transparent 1px);
-  background-size: 4rem 4rem;
-  opacity: 0.045;
-  mask-image: radial-gradient(ellipse at 50% 12%, black, transparent 65%);
+  top: 50%;
+  left: 50%;
+  width: 410%;
+  max-width: none;
+  translate: -50% -50%;
+  pointer-events: none;
+  color: var(--primary);
+  opacity: 0.36;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 18% 82%,
+    transparent
+  );
 }
 
 @media (width >= 48rem) {
   .backdrop {
     background: radial-gradient(
       ellipse 44% 60% at 75% 44%,
-      color-mix(in oklch, var(--primary) 14%, transparent),
+      color-mix(in oklch, var(--primary) 15%, transparent),
       transparent
     );
   }
 
-  .backdrop::after {
-    mask-image: radial-gradient(ellipse at 75% 40%, black, transparent 70%);
+  .strings {
+    width: 300%;
+    opacity: 0.46;
+    mask-image: linear-gradient(
+      to right,
+      transparent 19%,
+      black 38%,
+      black 77%,
+      transparent
+    );
   }
-}
-
-.orbit {
-  position: absolute;
-  inset: -10%;
-  border-radius: 50%;
-  border: 1px solid color-mix(in oklch, var(--primary) 22%, transparent);
-  color: var(--primary);
-}
-
-.orbit::before {
-  content: "";
-  position: absolute;
-  inset: 4.5%;
-  border-radius: inherit;
-  border: 1px dashed currentColor;
-  opacity: 0.35;
-}
-
-.orbit span {
-  position: absolute;
-  inset: 0;
-  rotate: 40deg;
-}
-
-.orbit span:last-child {
-  rotate: 254deg;
-}
-
-.orbit span::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% -50%;
-  width: clamp(0.375rem, 0.75vw, 0.625rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 0 5px color-mix(in oklch, currentColor 12%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .orbit {
-    animation: settle 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  .strings path {
+    transform-origin: center;
+    animation: resonate 1.5s ease-out backwards;
+  }
+
+  .strings path:nth-child(even) {
+    animation-delay: 80ms;
   }
 }
 
-@keyframes settle {
-  from {
+@keyframes resonate {
+  0% {
+    transform: scaleY(0.1);
     opacity: 0;
-    transform: rotate(-35deg) scale(0.9);
+  }
+  45% {
+    transform: scaleY(1.12);
+  }
+  73% {
+    transform: scaleY(0.94);
   }
 }
 
 /* Paint only the backdrop so a missing mask leaves the original photo visible. */
 @supports (mask-image: url("")) {
-  :global(html:not(.dark)) .portrait::after {
+  .portrait::after {
     content: "";
     position: absolute;
     inset: 0;
     background: radial-gradient(at 45% 35%, white, #b4d9d0);
     mask: url("./portrait-mask.webp") center / cover no-repeat;
+  }
+
+  :global(.dark) .portrait::after {
+    background: radial-gradient(
+      ellipse at 33% 74%,
+      #52756a,
+      #274a42 42%,
+      #0c2321 95%
+    );
   }
 }

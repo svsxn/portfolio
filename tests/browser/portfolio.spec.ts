@@ -59,6 +59,23 @@ test("project previews open by keyboard and return focus on Escape", async ({
   }
 });
 
+test("the guitar explains when the browser cannot play audio", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    Object.defineProperty(window, "AudioContext", { value: undefined });
+  });
+
+  const guitar = page.getByRole("group", { name: "Guitar in standard tuning" });
+  await guitar
+    .getByRole("button", { name: "Play low E string" })
+    .press("Enter");
+  await expect(
+    page.getByText("Audio is unavailable in this browser."),
+  ).toBeVisible();
+  await expect(guitar.getByRole("button", { disabled: true })).toHaveCount(6);
+});
+
 test.describe("mobile", () => {
   test.use({
     viewport: { width: 390, height: 844 },
