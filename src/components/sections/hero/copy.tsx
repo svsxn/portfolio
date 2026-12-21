@@ -1,17 +1,26 @@
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Terminal } from "lucide-react";
 
 export function HeroCopy() {
   return (
-    <div className="max-w-2xl md:w-full">
-      <Eyebrow label="Full-stack developer" detail="Next.js & Supabase" />
-      <h1 className="max-w-[9ch] text-[3.35rem] leading-[0.9] font-bold tracking-[-0.055em] text-balance text-foreground sm:text-6xl md:text-[4rem] lg:text-[5.4rem]">
-        Sebastian Magnucki
-      </h1>
-      <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-foreground/80 sm:mt-8 sm:text-lg sm:leading-8">
-        I build full-stack web applications with Next.js and Supabase, focusing
-        on polished interfaces, reliable data flows, and maintainable
-        architecture.
+    <>
+      <p className="mb-4 flex items-center justify-center gap-2 text-xs font-bold tracking-[0.18em] text-primary uppercase md:mb-6 md:justify-start">
+        <Terminal aria-hidden="true" className="size-5" strokeWidth={2.5} />
+        Full-stack developer
       </p>
-    </div>
+      <h1
+        id="hero-title"
+        className="text-[clamp(3.2rem,14vw,4.5rem)] leading-[0.96] font-bold tracking-[-0.06em] md:text-[clamp(4rem,8.5vw,6.25rem)]"
+      >
+        Sebastian <br />
+        Magnucki
+        <span aria-hidden="true" className="text-primary">
+          .
+        </span>
+      </h1>
+      <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-balance text-foreground/80 max-md:mx-auto md:mt-7 lg:text-lg">
+        I design and build websites, dashboards, and custom web apps with
+        Next.js and Supabase.
+      </p>
+    </>
   );
 }
