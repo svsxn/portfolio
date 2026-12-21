@@ -51,6 +51,19 @@ server on port 3100. A server-side mock simulates delivery and rejection.
 Run `pnpm build` again before previewing with your own contact settings.
 Set `CHROMIUM_PATH` to use an existing Chromium executable.
 
+## Lighthouse CI
+
+Run `pnpm test:lighthouse` after `pnpm build` or `pnpm test:e2e` with Chrome
+installed and port 3100 free. Set `CHROME_PATH` to use a specific executable.
+
+GitHub Actions reuses the browser test build. Across three simulated mobile
+homepage loads, median performance must reach 90, median Largest Contentful
+Paint must stay at or below 2.5 seconds and median Cumulative Layout Shift
+must stay at or below 0.1. Every run must score 100 for SEO.
+
+Open the HTML reports in `.lighthouseci/` for details. On failure, GitHub
+Actions retains available reports for seven days as `lighthouse-reports`.
+
 ## Typography
 
 Inter is bundled with its [SIL Open Font License](src/app/fonts/Inter-LICENSE.txt).
