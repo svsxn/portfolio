@@ -18,7 +18,7 @@ export const projects = [
     title: "Ewa Bonusiak",
     description:
       "A Polish-language site where people can explore mediation services in Rzeszów and request a consultation.",
-    image: "/projects/ewa-bonusiak-hd.webp",
+    image: "/projects/ewa-bonusiak.webp",
     imageHeight: 1200,
     imageAlt:
       "Mediation homepage with a portrait of Dr Ewa Bonusiak and a consultation link",
@@ -38,10 +38,10 @@ export const projects = [
     title: "Metricly",
     description:
       "An interactive dashboard for exploring revenue, customer growth and churn using sample data.",
-    image: "/projects/metricly-hd.webp",
-    imageHeight: 1029,
+    image: "/projects/metricly.webp",
+    imageHeight: 1008,
     imageAlt:
-      "Metricly dashboard with revenue and active user charts on a dark background",
+      "Metricly dashboard with monthly recurring revenue and active user charts on a dark background",
     palette: "iris",
     year: "2026",
     role: "Design & development",
