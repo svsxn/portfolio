@@ -1,81 +1,38 @@
-import * as motion from "motion/react-client";
-import { SectionIntro } from "@/components/ui/section-intro";
-import { AboutPersonal } from "./personal";
-import { AboutBackground } from "./background";
-import { createRevealVariants } from "@/lib/motion/reveal";
-import { AboutContent } from "@/data/about/index";
-import { AboutJourney } from "./journey";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { AboutApproach } from "./approach";
-
-const journeyVariants = createRevealVariants({
-  y: 12,
-  duration: 0.5,
-  delay: 0.2,
-});
-
-const valuesVariants = createRevealVariants({
-  y: 16,
-  duration: 0.5,
-});
-
-const personalVariants = createRevealVariants({
-  y: 18,
-  duration: 0.55,
-});
+import { AboutJourney } from "./journey";
+import { AboutPersonal } from "./personal";
 
 export default function About() {
-  const { header, journey, approach, personal } = AboutContent;
-
   return (
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative isolate scroll-mt-12"
+      className="mx-auto max-w-6xl scroll-mt-20 space-y-12 px-6 py-12 sm:py-16 lg:space-y-16 lg:py-20"
     >
-      <div className="relative z-10 mx-auto w-full max-w-6xl space-y-6 px-6 py-12 sm:py-16 lg:space-y-8 lg:py-20">
-        <AboutBackground />
-        <div className="grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)]">
-          <SectionIntro
-            eyebrow={header.eyebrow}
-            title={
-              <>
-                {header.title}
-                <br />
-                <span className="text-primary">{header.highlightedTitle}</span>
-              </>
-            }
-            titleId="about-title"
-            description={header.description}
-          />
-          <motion.div
-            data-reveal
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.25 }}
-            variants={journeyVariants}
+      <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-20">
+        <div>
+          <Eyebrow label="About me" />
+          <h2
+            id="about-title"
+            className="text-4xl leading-[1.03] font-bold tracking-[-0.05em] sm:text-5xl lg:text-6xl"
           >
-            <AboutJourney data={journey} />
-          </motion.div>
+            It started <span className="block text-primary">after class.</span>
+          </h2>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-pretty">
+            A friend and I spent our free time at technical school building
+            websites. Those experiments eventually led to my first client
+            projects.
+          </p>
+          <p className="mt-4 max-w-lg leading-7 text-pretty text-muted-foreground">
+            What keeps me curious is following a single click through an app,
+            from the button on the screen to the database query and back.
+          </p>
         </div>
-        <motion.div
-          data-reveal
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={valuesVariants}
-        >
-          <AboutApproach data={approach} />
-        </motion.div>
-        <motion.div
-          data-reveal
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
-          variants={personalVariants}
-        >
-          <AboutPersonal data={personal} />
-        </motion.div>
+        <AboutJourney />
       </div>
+      <AboutApproach />
+      <AboutPersonal />
     </section>
   );
 }

@@ -1,61 +1,39 @@
 import * as motion from "motion/react-client";
+import { approach } from "@/data/about";
 import { createStaggerVariants } from "@/lib/motion/reveal";
-import type { AboutContent } from "@/data/about/index";
 
-type Props = {
-  data: AboutContent["approach"];
-};
-
-const staggerOptions = {
-  stagger: 0.12,
-  y: 14,
-  duration: 0.45,
-  delay: 0.16,
-};
-
-export function AboutApproach({ data }: Props) {
+export function AboutApproach() {
   return (
-    <div className="space-y-6 border-t pt-6 lg:space-y-8 lg:pt-8">
-      <div className="flex flex-col max-lg:gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-col gap-2">
-          <span className="text-[0.68rem] font-bold tracking-[0.22em] text-muted-foreground uppercase sm:text-xs">
-            {data.eyebrow}
-          </span>
-          <h3 className="text-4xl font-bold">{data.title}</h3>
-        </div>
-        <p className="max-w-116 text-[15px] text-muted-foreground lg:border-l lg:pl-12">
-          {data.description}
-        </p>
-      </div>
-      <div className="grid grid-cols-1 max-lg:gap-4 lg:grid-cols-3 lg:divide-x">
-        {data.principles.map((item, index) => (
-          <motion.article
+    <div className="border-t pt-8 lg:pt-10">
+      <h3 className="text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
+        How I work
+        <span aria-hidden="true" className="text-primary">
+          .
+        </span>
+      </h3>
+      <ul className="mt-7 grid gap-7 md:grid-cols-3 lg:gap-12">
+        {approach.map(({ title, description, icon: Icon }, index) => (
+          <motion.li
+            key={title}
             data-reveal
-            key={item.title}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.25 }}
-            variants={createStaggerVariants({
-              index,
-              ...staggerOptions,
-            })}
-            className="space-y-1 lg:space-y-2 lg:px-5 first:lg:pl-0 last:lg:pr-0 xl:px-7"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={createStaggerVariants({ index, stagger: 0.08 })}
+            className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-1 md:block"
           >
-            <div className="flex items-center gap-2 sm:gap-4">
-              <span className="text-4xl font-light text-primary">
-                0{index + 1}
-              </span>
-              <span className="text-xl font-light text-primary/80">/</span>
-              <h4 className="text-lg font-semibold tracking-tight">
-                {item.title}
-              </h4>
-            </div>
-            <p className="text-[15px] text-muted-foreground">
-              {item.description}
+            <span className="row-span-2 grid size-11 place-items-center rounded-xl border border-primary/15 bg-primary/8 text-primary">
+              <Icon aria-hidden="true" className="size-5" />
+            </span>
+            <h4 className="text-lg font-semibold tracking-tight md:mt-4 lg:text-xl">
+              {title}
+            </h4>
+            <p className="text-[15px] leading-relaxed text-pretty text-muted-foreground md:mt-2">
+              {description}
             </p>
-          </motion.article>
+          </motion.li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

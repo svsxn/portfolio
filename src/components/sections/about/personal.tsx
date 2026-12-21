@@ -1,47 +1,50 @@
-import type { AboutContent } from "@/data/about/index";
+import { AudioLines } from "lucide-react";
+import * as motion from "motion/react-client";
 import Image from "next/image";
+import { createRevealVariants } from "@/lib/motion/reveal";
 
-type Props = {
-  data: AboutContent["personal"];
-};
+const guitarReveal = createRevealVariants({ y: 24, duration: 0.7 });
 
-export function AboutPersonal({ data }: Props) {
-  const Icon = data.icon;
-
+export function AboutPersonal() {
   return (
-    <div className="space-y-6 lg:space-y-8 lg:border-t lg:pt-8">
-      <div className="relative isolate overflow-hidden rounded-2xl border bg-card p-4 shadow-lg sm:p-6">
-        <div className="absolute -top-12 left-1/3 h-40 w-120 rounded-full bg-primary/13 blur-3xl" />
-        <Image
-          src="/guitar.png"
-          alt=""
-          width={2148}
-          height={732}
-          sizes="(max-width: 1023px) 35vw, 420px"
-          className="pointer-events-none absolute -right-12 -bottom-10 h-auto w-[72%] max-w-90 object-contain object-bottom-right opacity-80 lg:-right-24 lg:w-[min(38%,420px)]"
-        />
-        <div className="relative z-10 flex items-start gap-4 pb-[clamp(5rem,28vw,12rem)] lg:items-center lg:gap-8 lg:pr-[clamp(16rem,20%,38rem)] lg:pb-0">
-          <div className="space-y-4">
-            <div className="flex items-center gap-4">
-              <Icon
-                aria-hidden="true"
-                strokeWidth={1}
-                className="hidden size-12 shrink-0 text-primary sm:block"
-              />
-              <div>
-                <span className="text-[0.68rem] font-bold tracking-[0.22em] text-primary uppercase sm:text-xs">
-                  {data.eyebrow}
-                </span>
-                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                  {data.title}
-                </h3>
-              </div>
-            </div>
-            <p className="text-sm leading-snug text-muted-foreground sm:text-base">
-              {data.description}
-            </p>
-          </div>
-        </div>
+    <div className="relative isolate overflow-clip rounded-3xl border border-emerald-900/30 bg-[#062622] text-white">
+      <div className="relative z-10 p-6 max-md:pb-0 sm:p-9 md:w-3/5 lg:p-12">
+        <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-emerald-300 uppercase">
+          <AudioLines aria-hidden="true" className="size-5" />
+          Off the clock
+        </p>
+        <h3 className="mt-4 text-3xl font-bold tracking-[-0.04em] lg:text-4xl">
+          A guitar within reach.
+        </h3>
+        <p className="mt-3 max-w-lg leading-relaxed text-pretty text-emerald-50/85">
+          When I close my editor, I’m usually listening to rock, grunge, or
+          blues. I’m learning to play guitar, too. Getting a tricky riff right
+          takes patience and a lot of practice.
+        </p>
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative aspect-[2/1] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[44%]"
+      >
+        <div className="absolute top-2/3 left-1/2 aspect-square w-[132%] -translate-1/2 rounded-full bg-[radial-gradient(circle,#2b9479_0%,transparent_68%)] md:top-1/2 md:w-[150%]" />
+        <div className="absolute top-2/3 left-1/2 aspect-square w-[98%] -translate-1/2 rounded-full bg-[repeating-radial-gradient(circle,transparent_0_13px,#a7f3d027_13px_14px)] md:top-1/2 md:w-[110%]" />
+        <motion.div
+          data-reveal
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={guitarReveal}
+          className="absolute top-2 -right-[3%] w-[96%] md:top-auto md:-right-[6%] md:-bottom-[16%] md:w-[105%] lg:w-[110%]"
+        >
+          <Image
+            src="/guitar.png"
+            alt=""
+            width={1536}
+            height={1024}
+            sizes="(min-width: 1152px) 535px, (min-width: 768px) 48vw, 100vw"
+            className="h-auto w-full"
+          />
+        </motion.div>
       </div>
     </div>
   );
