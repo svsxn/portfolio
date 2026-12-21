@@ -18,6 +18,7 @@ Open [localhost:3000](http://localhost:3000). Edit the homepage in
 ## Production checks
 
 ```sh
+pnpm test
 pnpm lint
 pnpm exec tsc --noEmit
 pnpm build
@@ -31,3 +32,28 @@ Vercel deploys `main` to [magnucki.vercel.app](https://magnucki.vercel.app).
 Inter is bundled with its [SIL Open Font License](src/app/fonts/Inter-LICENSE.txt).
 The Latin variable font comes from `@fontsource-variable/inter` 5.3.2.
 Next.js loads it via `next/font/local` without fetching fonts during the build.
+
+## Contact email
+
+The homepage shows public contact links until the following server variables
+are configured. Set them in Vercel → portfolio → Settings → Environment Variables
+for Production, then redeploy. For local work, use the ignored `.env.local` file.
+Keep credentials out of client code and Git.
+
+| Variable             | Value                                                                           |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`     | A sending-only key from [Resend](https://resend.com/api-keys)                   |
+| `CONTACT_FROM_EMAIL` | A plain email address on a [verified sender domain](https://resend.com/domains) |
+| `CONTACT_TO_EMAIL`   | The single inbox that should receive inquiries                                  |
+
+The static homepage checks these settings at build time. The server action
+checks them again before sending. The visitor’s address is used for replies.
+Resend accepts identical requests under the same idempotency key for 24 hours.
+A successful submission confirms provider acceptance. Check the recipient
+inbox and Resend delivery events to verify actual delivery.
+
+`pnpm test` uses simulated responses and sends no email. The honeypot and
+three-attempt limit per minute per IP run on each Vercel function instance.
+The counters reset on cold starts. For a shared limit across instances, add
+a Vercel Firewall rate limit on POST requests to `/`. Outside Vercel, the
+local limiter shares one bucket across clients.
