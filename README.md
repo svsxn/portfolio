@@ -41,6 +41,11 @@ pnpm exec playwright install --with-deps --only-shell chromium
 pnpm test:e2e
 ```
 
+The suite runs axe-core in light and dark themes on the desktop and mobile
+homepage, each project preview, the open mobile menu and contact form feedback.
+Violations fail the check and report the affected selectors and rule guidance.
+These scans complement manual keyboard and screen reader testing.
+
 The suite builds the site with placeholder email settings and starts its own
 server on port 3100. A server-side mock simulates delivery and rejection.
 Run `pnpm build` again before previewing with your own contact settings.
