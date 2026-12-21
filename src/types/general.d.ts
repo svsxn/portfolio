@@ -11,9 +11,3 @@ type Technology = {
   name: string;
   icon: string;
 };
-
-type AboutValue = {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-};
