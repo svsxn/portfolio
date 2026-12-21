@@ -1,40 +1,79 @@
+export type Project = {
+  title: string;
+  description: string;
+  image: string;
+  imageHeight: number;
+  imageAlt: string;
+  palette: "sand" | "iris" | "rose";
+  year: string;
+  role: string;
+  techStack: TechnologyKey[];
+  highlights: string[];
+  status: string;
+  live?: { url: string; label: string };
+};
+
 export const projects = [
   {
-    title: "Ewa Bonusiak · Mediation",
+    title: "Ewa Bonusiak",
     description:
-      "A Polish-language website for a mediator. It explains what mediation can help with, answers common questions, and makes it easy to get in touch.",
+      "A Polish-language site where people can explore mediation services in Rzeszów and request a consultation.",
     image: "/projects/ewa-bonusiak-hd.webp",
+    imageHeight: 1200,
+    imageAlt:
+      "Mediation homepage with a portrait of Dr Ewa Bonusiak and a consultation link",
+    palette: "sand",
     year: "2026",
-    role: "Design & Development",
+    role: "Design & development",
     techStack: ["nextjs", "typescript", "tailwind"],
     highlights: [
-      "Service pages that explain the mediation process",
-      "Frequently asked questions and a contact form",
-      "Responsive layout for phones and desktops",
+      "Service pages explain when mediation can help.",
+      "A dedicated FAQ answers questions before the first meeting.",
+      "A contact form lets visitors request a consultation.",
     ],
-    liveUrl: "https://ewa-bonusiak.vercel.app",
+    status: "Featured project",
+    live: { url: "https://ewa-bonusiak.vercel.app", label: "Visit website" },
   },
   {
     title: "Metricly",
     description:
-      "An interactive analytics dashboard demo for exploring business metrics and trends with sample data.",
+      "An interactive dashboard for exploring revenue, customer growth and churn using sample data.",
     image: "/projects/metricly-hd.webp",
+    imageHeight: 1029,
+    imageAlt:
+      "Metricly dashboard with revenue and active user charts on a dark background",
+    palette: "iris",
     year: "2026",
-    role: "Design & Development",
+    role: "Design & development",
     techStack: ["nextjs", "typescript", "recharts"],
-    highlights: [],
-    status: "Demo · Sample data",
-    liveUrl: "https://metricly-sm.vercel.app/dashboard",
+    highlights: [
+      "Summary cards pair each metric with its recent trend.",
+      "Interactive charts show changes in revenue and active users over time.",
+      "A customer table brings plans, subscription status and monthly revenue together.",
+    ],
+    status: "Interactive demo",
+    live: {
+      url: "https://metricly-sm.vercel.app/dashboard",
+      label: "Try demo",
+    },
   },
   {
     title: "NAYA · Body Modified",
     description:
-      "A piercing studio website concept with a layered hero, bold typography, and a distinct visual identity.",
+      "A piercing studio website concept that pairs oversized lettering with black-and-white photography.",
     image: "/projects/naya-hd.webp",
+    imageHeight: 1200,
+    imageAlt:
+      "NAYA homepage with bright pink lettering layered over a monochrome portrait",
+    palette: "rose",
     year: "2026",
-    role: "Design & Development",
+    role: "Design & development",
     techStack: ["nextjs", "typescript", "tailwind"],
-    highlights: [],
+    highlights: [
+      "Layered type and photography give the studio a distinctive identity.",
+      "The navigation separates piercing services, jewelry and the studio portfolio.",
+      "A pink booking button stands out against the monochrome background.",
+    ],
     status: "In development",
   },
 ] satisfies [Project, ...Project[]];
