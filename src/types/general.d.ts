@@ -5,7 +5,13 @@ type Link = {
 };
 
 type TechnologyKey =
-  "nextjs" | "typescript" | "tailwind" | "supabase" | "postgres" | "recharts";
+  | "nextjs"
+  | "react"
+  | "typescript"
+  | "tailwind"
+  | "supabase"
+  | "postgres"
+  | "recharts";
 
 type Technology = {
   name: string;
