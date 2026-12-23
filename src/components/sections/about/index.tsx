@@ -14,6 +14,7 @@ export default function About() {
         <div>
           <Eyebrow label="About me" />
           <h2
+            data-reveal="heading"
             id="about-title"
             className="text-4xl leading-[1.03] font-bold tracking-[-0.05em] sm:text-5xl lg:text-6xl"
           >

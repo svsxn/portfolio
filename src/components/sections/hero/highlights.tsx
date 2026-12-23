@@ -1,10 +1,13 @@
 import Image from "next/image";
 import { techStack } from "@/data/hero";
 import { technologies } from "@/data/technologies";
+import styles from "./hero.module.css";
 
 export function HeroHighlights() {
   return (
-    <div className="mt-9 flex flex-col items-center gap-4 border-t pt-6 md:mt-14 md:flex-row md:gap-8 md:pt-8 lg:gap-14">
+    <div
+      className={`${styles.stack} mt-9 flex flex-col items-center gap-4 border-t pt-6 md:mt-14 md:flex-row md:gap-8 md:pt-8 lg:gap-14`}
+    >
       <p className="shrink-0 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
         Tech stack
       </p>

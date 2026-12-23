@@ -1,18 +1,12 @@
-import * as motion from "motion/react-client";
 import { journey } from "@/data/about";
-import { createStaggerVariants } from "@/lib/motion/reveal";
 
 export function AboutJourney() {
   return (
     <ol aria-label="Development timeline" className="relative ml-2">
-      {journey.map(({ period, title, description }, index) => (
-        <motion.li
+      {journey.map(({ period, title, description }) => (
+        <li
           key={period}
-          data-reveal
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={createStaggerVariants({ index, y: 8, stagger: 0.08 })}
+          data-reveal="step"
           className="group relative pb-7 pl-7 last:pb-0 sm:pl-9"
         >
           <span
@@ -30,7 +24,7 @@ export function AboutJourney() {
           <p className="mt-1 max-w-md text-[15px] leading-relaxed text-pretty text-muted-foreground">
             {description}
           </p>
-        </motion.li>
+        </li>
       ))}
     </ol>
   );

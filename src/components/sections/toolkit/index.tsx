@@ -12,6 +12,7 @@ export default function Toolkit() {
     >
       <Eyebrow label="My toolkit" />
       <h2
+        data-reveal="heading"
         id="toolkit-title"
         className="text-4xl font-bold tracking-[-0.045em] text-balance sm:text-5xl lg:text-6xl"
       >

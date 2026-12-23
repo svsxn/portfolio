@@ -1,13 +1,9 @@
 import Image from "next/image";
 import { ArrowUpRight, Star } from "lucide-react";
-import * as motion from "motion/react-client";
 import { buttonVariants } from "@/components/ui/button";
 import type { Project } from "@/data/projects";
 import { technologies } from "@/data/technologies";
-import { createRevealVariants } from "@/lib/motion/reveal";
 import { ProjectPreview } from "./project-preview";
-
-const reveal = createRevealVariants({ y: 16 });
 
 type Props = { project: Project; featured: boolean };
 
@@ -15,12 +11,8 @@ export function ProjectCard({ project, featured }: Props) {
   const { title, description, status, techStack, live, year } = project;
 
   return (
-    <motion.article
-      data-reveal
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      variants={reveal}
+    <article
+      data-reveal="card"
       className={`overflow-hidden rounded-3xl border bg-card shadow-sm transition-colors focus-within:border-primary/60 hover:border-primary/40 ${featured ? "md:col-span-2 lg:grid lg:grid-cols-[5fr_7fr]" : "flex flex-col"}`}
     >
       <ProjectPreview project={project} featured={featured} />
@@ -98,6 +90,6 @@ export function ProjectCard({ project, featured }: Props) {
           </a>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }

@@ -1,20 +1,10 @@
-import * as motion from "motion/react-client";
 import { specialties } from "@/data/toolkit";
-import { createStaggerVariants } from "@/lib/motion/reveal";
 
 export function Specialties() {
   return (
     <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-10 lg:mt-14 lg:gap-16">
-      {specialties.map(({ title, description, icon: Icon, groups }, index) => (
-        <motion.div
-          key={title}
-          data-reveal
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={createStaggerVariants({ index, y: 10, stagger: 0.08 })}
-          className="flex flex-col"
-        >
+      {specialties.map(({ title, description, icon: Icon, groups }) => (
+        <div key={title} data-reveal="item" className="flex flex-col">
           <h3 className="flex items-center gap-3 text-2xl font-bold tracking-[-0.035em]">
             <Icon aria-hidden="true" className="size-6 text-primary" />
             {title}
@@ -33,7 +23,7 @@ export function Specialties() {
               </div>
             ))}
           </dl>
-        </motion.div>
+        </div>
       ))}
     </div>
   );
