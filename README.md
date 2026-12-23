@@ -1,6 +1,6 @@
 # Sebastian Magnucki’s portfolio
 
-Built with Next.js, React, TypeScript, Tailwind CSS and Motion.
+Built with Next.js, React, TypeScript and Tailwind CSS.
 
 ## Local development
 

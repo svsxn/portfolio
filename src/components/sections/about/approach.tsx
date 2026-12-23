@@ -1,6 +1,4 @@
-import * as motion from "motion/react-client";
 import { approach } from "@/data/about";
-import { createStaggerVariants } from "@/lib/motion/reveal";
 
 export function AboutApproach() {
   return (
@@ -12,14 +10,10 @@ export function AboutApproach() {
         </span>
       </h3>
       <ul className="mt-7 grid gap-7 md:grid-cols-3 lg:gap-12">
-        {approach.map(({ title, description, icon: Icon }, index) => (
-          <motion.li
+        {approach.map(({ title, description, icon: Icon }) => (
+          <li
             key={title}
-            data-reveal
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            variants={createStaggerVariants({ index, stagger: 0.08 })}
+            data-reveal="item"
             className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-1 md:block"
           >
             <span className="row-span-2 grid size-11 place-items-center rounded-xl border border-primary/15 bg-primary/8 text-primary">
@@ -31,7 +25,7 @@ export function AboutApproach() {
             <p className="text-[15px] leading-relaxed text-pretty text-muted-foreground md:mt-2">
               {description}
             </p>
-          </motion.li>
+          </li>
         ))}
       </ul>
     </div>

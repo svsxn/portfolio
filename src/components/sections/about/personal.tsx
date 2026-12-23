@@ -1,10 +1,6 @@
 import { AudioLines } from "lucide-react";
-import * as motion from "motion/react-client";
 import Image from "next/image";
-import { createRevealVariants } from "@/lib/motion/reveal";
 import { GuitarStrings } from "./guitar-strings";
-
-const guitarReveal = createRevealVariants({ y: 24, duration: 0.7 });
 
 export function AboutPersonal() {
   return (
@@ -29,12 +25,8 @@ export function AboutPersonal() {
       >
         <div className="absolute top-2/3 left-1/2 aspect-square w-[132%] -translate-1/2 rounded-full bg-[radial-gradient(circle,#2b9479_0%,transparent_68%)] md:top-1/2 md:w-[150%]" />
         <div className="absolute top-2/3 left-1/2 aspect-square w-[98%] -translate-1/2 rounded-full bg-[repeating-radial-gradient(circle,transparent_0_13px,#a7f3d027_13px_14px)] md:top-1/2 md:w-[110%]" />
-        <motion.div
-          data-reveal
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={guitarReveal}
+        <div
+          data-reveal="guitar"
           className="absolute top-2 -right-[3%] w-[96%] md:top-auto md:-right-[6%] md:-bottom-[5%] md:w-[110%] lg:-bottom-[10%] lg:w-[122%]"
         >
           <Image
@@ -45,7 +37,7 @@ export function AboutPersonal() {
             sizes="(min-width: 1152px) 535px, (min-width: 768px) 48vw, 100vw"
             className="h-auto w-full"
           />
-        </motion.div>
+        </div>
       </div>
     </div>
   );

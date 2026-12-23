@@ -14,6 +14,7 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16 lg:py-20">
         <Eyebrow label="Portfolio" />
         <h2
+          data-reveal="heading"
           id="projects-title"
           className="text-4xl font-bold tracking-[-0.045em] sm:text-5xl lg:text-6xl"
         >

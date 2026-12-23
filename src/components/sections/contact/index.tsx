@@ -1,9 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import * as motion from "motion/react-client";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { socialLinks } from "@/data/contact";
 import { contactConfig } from "@/lib/contact/delivery";
-import { createRevealVariants } from "@/lib/motion/reveal";
 import { ContactForm } from "./form";
 import { ContactSocialLinks } from "./social-links";
 
@@ -56,16 +54,9 @@ export default function Contact() {
             </nav>
           )}
         </div>
-        <motion.div
-          data-reveal
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={createRevealVariants({ y: 14, duration: 0.5 })}
-          className="min-w-0"
-        >
+        <div data-reveal className="min-w-0">
           {enabled ? <ContactForm /> : <ContactSocialLinks />}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

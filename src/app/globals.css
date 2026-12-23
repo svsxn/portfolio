@@ -48,6 +48,7 @@
 }
 
 :root {
+  --ease-reveal: cubic-bezier(0.2, 0.75, 0.2, 1);
   color-scheme: light;
 
   --background: oklch(0.985 0.006 180);
@@ -162,10 +163,56 @@
   }
 }
 
-/* Reset scroll animation offsets when motion or scripting is disabled. */
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  [data-reveal] {
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-enter="pending"] {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  [data-enter="visible"] {
+    animation: reveal 760ms var(--ease-reveal) var(--stagger, 0ms) backwards;
+  }
+
+  /* Keyboard navigation can reach a control before its entrance has finished. */
+  [data-enter]:has(:focus-visible) {
+    pointer-events: auto;
+    opacity: 1 !important;
     transform: none !important;
+  }
+
+  [data-reveal="card"] {
+    --from: translateY(52px) scale(0.96);
+  }
+
+  [data-reveal="heading"] {
+    --from: translateY(32px) skewY(2deg);
+    transform-origin: left;
+  }
+
+  [data-reveal="step"] {
+    --from: translateX(32px);
+  }
+
+  [data-reveal="guitar"] {
+    --from: translateY(48px) rotate(7deg);
+  }
+
+  @media (width >= 48rem) {
+    [data-reveal="item"]:nth-child(2),
+    [data-reveal="card"]:nth-child(3) {
+      --stagger: 110ms;
+    }
+
+    [data-reveal="item"]:nth-child(3) {
+      --stagger: 220ms;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: var(--from, translateY(32px));
   }
 }
 

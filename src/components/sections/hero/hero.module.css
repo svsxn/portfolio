@@ -49,27 +49,126 @@
   }
 }
 
+.line,
+.line > span {
+  display: block;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .strings path {
-    transform-origin: center;
-    animation: resonate 1.5s ease-out backwards;
+  /* Leave room for the descender in “Magnucki” as the line settles. */
+  .line {
+    clip-path: inset(-0.02em -0.1em -0.16em);
   }
 
-  .strings path:nth-child(even) {
-    animation-delay: 80ms;
+  .line > span {
+    animation: lift 880ms var(--ease-reveal) backwards;
+  }
+
+  .line + .line > span {
+    animation-delay: 145ms;
+  }
+
+  .frame {
+    animation: focusPortrait 1.15s var(--ease-reveal) backwards;
+  }
+
+  .role,
+  .description,
+  .actions,
+  .stack,
+  .availability {
+    animation: rise 700ms var(--ease-reveal) backwards;
+  }
+
+  .control > span {
+    animation: focusPortrait 520ms var(--ease-reveal) 560ms backwards;
+  }
+
+  .actions:has(:focus-visible),
+  .control:focus-within > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Keep the introduction readable on the first paint. */
+  .description {
+    --start-opacity: 0.75;
+    animation-delay: 215ms;
+  }
+  .actions {
+    animation-delay: 375ms;
+  }
+  .availability {
+    animation-delay: 560ms;
+  }
+  .stack {
+    animation-delay: 660ms;
+  }
+
+  .strings {
+    animation: resonate 1.65s ease-out backwards;
+    transition: scale 0.8s var(--ease-reveal);
+  }
+
+  .strings path {
+    transform-origin: center;
+    animation: wave 7s ease-in-out infinite;
+  }
+
+  .strings:is([data-paused], :has(~ .control input:checked)) {
+    &,
+    & path {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (hover: hover) {
+    .strings:has(+ .frame:hover):not(:has(~ .control input:checked)) {
+      scale: 1 1.18;
+    }
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(125%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: var(--start-opacity, 0);
+    transform: translateY(24px);
+  }
+}
+
+@keyframes focusPortrait {
+  from {
+    opacity: 0.35;
+    transform: scale(0.78);
   }
 }
 
 @keyframes resonate {
   0% {
-    transform: scaleY(0.1);
+    transform: scaleY(0.06);
     opacity: 0;
   }
   45% {
-    transform: scaleY(1.12);
+    transform: scaleY(1.18);
   }
   73% {
     transform: scaleY(0.94);
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateY(-3%) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(3%) rotate(2.5deg);
   }
 }
 
