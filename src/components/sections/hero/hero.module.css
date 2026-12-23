@@ -61,11 +61,11 @@
   }
 
   .line > span {
-    animation: lift 880ms var(--ease-reveal) 90ms backwards;
+    animation: lift 880ms var(--ease-reveal) backwards;
   }
 
   .line + .line > span {
-    animation-delay: 235ms;
+    animation-delay: 145ms;
   }
 
   .frame {
@@ -90,11 +90,13 @@
     transform: none !important;
   }
 
+  /* Keep the introduction readable on the first paint. */
   .description {
-    animation-delay: 360ms;
+    --start-opacity: 0.75;
+    animation-delay: 215ms;
   }
   .actions {
-    animation-delay: 470ms;
+    animation-delay: 375ms;
   }
   .availability {
     animation-delay: 560ms;
@@ -135,7 +137,7 @@
 
 @keyframes rise {
   from {
-    opacity: 0;
+    opacity: var(--start-opacity, 0);
     transform: translateY(24px);
   }
 }
