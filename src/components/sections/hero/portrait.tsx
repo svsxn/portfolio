@@ -16,7 +16,6 @@ export function HeroPortrait() {
         {Array.from({ length: 6 }, (_, index) => (
           <path
             key={index}
-            style={{ animationDelay: `-${index * 0.62}s` }}
             vectorEffect="non-scaling-stroke"
             d={`M0 ${270 + index * 58} C220 ${665 - index * 64} 340 ${70 + index * 56} 560 310 S824 ${660 - index * 78} 1200 ${30 + index * 42}`}
           />
