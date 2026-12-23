@@ -4,6 +4,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { ArrowUpRight, Expand, X } from "lucide-react";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
+import styles from "./project-preview.module.css";
 
 const palettes = {
   sand: "from-[#f6e5d7] to-[#d8b8a0] dark:from-[#594335] dark:to-[#29201d]",
@@ -14,8 +15,15 @@ const palettes = {
 type Props = { project: Project; featured: boolean };
 
 export function ProjectPreview({ project, featured }: Props) {
-  const { image, title, imageWidth = 1920, imageHeight, imageAlt, palette, live } =
-    project;
+  const {
+    image,
+    title,
+    imageWidth = 1920,
+    imageHeight,
+    imageAlt,
+    palette,
+    live,
+  } = project;
   const sizes = featured
     ? "(min-width: 1152px) 540px, (min-width: 1024px) 47vw, 80vw"
     : "(min-width: 1152px) 454px, (min-width: 768px) 39vw, 80vw";
@@ -26,7 +34,7 @@ export function ProjectPreview({ project, featured }: Props) {
         nativeButton={false}
         render={<a href={image} onClick={(event) => event.preventDefault()} />}
         aria-label={`Preview ${title}`}
-        className={`group relative flex aspect-[1.55] cursor-zoom-in items-center justify-center overflow-hidden bg-linear-to-br focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-foreground max-lg:max-h-[70svh] max-lg:w-full ${palettes[palette]} ${featured ? "lg:col-start-2 lg:row-start-1 lg:aspect-auto lg:py-9" : ""}`}
+        className={`${styles.preview} relative flex aspect-[1.55] cursor-zoom-in items-center justify-center overflow-hidden bg-linear-to-br focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-foreground max-lg:max-h-[70svh] max-lg:w-full ${palettes[palette]} ${featured ? "lg:col-start-2 lg:row-start-1 lg:aspect-auto lg:py-9" : ""}`}
       >
         <Image
           src={image}
@@ -34,18 +42,22 @@ export function ProjectPreview({ project, featured }: Props) {
           width={imageWidth}
           height={imageHeight}
           sizes={sizes}
-          className="h-auto w-[84%] rounded-lg shadow-[0_12px_30px_-8px_#0005] ring-1 ring-black/10 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.035] max-lg:max-w-[88svh] sm:rounded-xl"
+          className={`${styles.screenshot} h-auto w-[84%] rounded-lg shadow-[0_12px_30px_-8px_#0005] ring-1 ring-black/10 max-lg:max-w-[88svh] sm:rounded-xl`}
         />
-        <span className="absolute right-3 bottom-3 flex h-10 items-center rounded-full border bg-card px-3 text-foreground shadow-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:bg-primary group-focus-visible:text-primary-foreground sm:right-4 sm:bottom-4">
+        <span
+          aria-hidden="true"
+          className="absolute right-3 bottom-3 sm:right-4 sm:bottom-4"
+        >
           <span
-            aria-hidden="true"
-            className="grid grid-cols-[0fr] text-xs font-semibold group-focus-visible:grid-cols-[1fr] motion-safe:transition-[grid-template-columns] motion-safe:duration-300 [@media(hover:hover)]:group-hover:grid-cols-[1fr]"
+            className={`${styles.label} absolute inset-y-0 right-0 flex items-center rounded-full bg-primary pr-11 pl-4 text-xs font-semibold text-primary-foreground`}
           >
-            <span className="overflow-hidden">
-              <span className="pr-2">Preview</span>
-            </span>
+            Preview
           </span>
-          <Expand aria-hidden="true" className="size-4" />
+          <span
+            className={`${styles.icon} relative grid size-10 place-items-center rounded-full bg-card text-foreground shadow-sm`}
+          >
+            <Expand className="size-4" />
+          </span>
         </span>
       </Dialog.Trigger>
       <Dialog.Portal>
