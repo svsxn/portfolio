@@ -2,6 +2,7 @@ export type Project = {
   title: string;
   description: string;
   image: string;
+  imageWidth?: number;
   imageHeight: number;
   imageAlt: string;
   palette: "sand" | "iris" | "rose";
@@ -61,10 +62,11 @@ export const projects = [
     title: "NAYA · Body Modified",
     description:
       "I layered oversized pink type over black-and-white photography to give this piercing studio concept a poster-like feel.",
-    image: "/projects/naya-hd.webp",
-    imageHeight: 1200,
+    image: "/projects/naya.webp",
+    imageWidth: 1333,
+    imageHeight: 911,
     imageAlt:
-      "NAYA homepage with bright pink lettering layered over a monochrome portrait",
+      "NAYA homepage with white and pink Body Modified lettering beside a monochrome piercing portrait",
     palette: "rose",
     year: "2026",
     role: "Design & development",
@@ -75,5 +77,6 @@ export const projects = [
       "A pink booking button stands out against the monochrome background.",
     ],
     status: "In development",
+    live: { url: "https://nadia-szabat.vercel.app", label: "Visit website" },
   },
 ] satisfies [Project, ...Project[]];
