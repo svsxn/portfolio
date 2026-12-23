@@ -105,21 +105,16 @@
     animation-delay: 660ms;
   }
 
+  /* Transform the whole SVG so the six strokes only need painting once. */
   .strings {
-    animation: resonate 1.65s ease-out backwards;
-    transition: scale 0.8s var(--ease-reveal);
-  }
-
-  .strings path {
-    transform-origin: center;
-    animation: wave 7s ease-in-out infinite;
+    animation:
+      resonate 1.2s ease-out,
+      wave 7s ease-in-out 1.2s infinite;
+    transition: scale 0.45s var(--ease-reveal);
   }
 
   .strings:is([data-paused], :has(~ .control input:checked)) {
-    &,
-    & path {
-      animation-play-state: paused;
-    }
+    animation-play-state: paused;
   }
 
   @media (hover: hover) {
@@ -163,12 +158,11 @@
 }
 
 @keyframes wave {
-  0%,
-  100% {
-    transform: translateY(-3%) rotate(-2.5deg);
+  25% {
+    transform: translateY(-2.5%) rotate(-2deg) scaleY(0.94);
   }
-  50% {
-    transform: translateY(3%) rotate(2.5deg);
+  75% {
+    transform: translateY(2.5%) rotate(2deg) scaleY(1.06);
   }
 }
 

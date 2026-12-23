@@ -9,21 +9,27 @@ test("the strings can be paused and stop automatically out of view", async ({
   const pause = page.getByRole("checkbox", {
     name: "Pause animated guitar strings",
   });
-  const string = page.locator("#hero [data-loop] path").first();
-  await expect(string).not.toHaveCSS("animation-name", "none");
+  const strings = page.locator("#hero [data-loop]");
+  const running = /^running(, running)*$/;
+  await expect(strings.locator("path")).toHaveCount(6);
+  await expect(strings.locator("path").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(strings).not.toHaveCSS("animation-name", "none");
   await pause.check();
-  await expect(string).toHaveCSS("animation-play-state", "paused");
+  await expect(strings).toHaveCSS("animation-play-state", "paused");
   await pause.press("Space");
-  await expect(string).toHaveCSS("animation-play-state", "running");
+  await expect(strings).toHaveCSS("animation-play-state", running);
 
   await page.locator("#about").scrollIntoViewIfNeeded();
-  await expect(string).toHaveCSS("animation-play-state", "paused");
+  await expect(strings).toHaveCSS("animation-play-state", "paused");
   await page.locator("#hero").scrollIntoViewIfNeeded();
-  await expect(string).toHaveCSS("animation-play-state", "running");
+  await expect(strings).toHaveCSS("animation-play-state", running);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(pause).toBeHidden();
-  await expect(string).toHaveCSS("animation-name", "none");
+  await expect(strings).toHaveCSS("animation-name", "none");
   await expect(page.locator("#contact [data-reveal]:has(form)")).toHaveCSS(
     "opacity",
     "1",
