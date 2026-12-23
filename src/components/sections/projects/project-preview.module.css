@@ -1,0 +1,54 @@
+.label {
+  opacity: 0;
+}
+
+.preview:is(:focus-visible, :hover) {
+  .icon {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: none;
+  }
+
+  .label {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The card clips the image as it rises into the frame. */
+  [data-enter="visible"] .screenshot {
+    animation: develop 850ms var(--ease-reveal) calc(var(--stagger, 0ms) + 70ms)
+      backwards;
+  }
+
+  .screenshot {
+    transition:
+      translate 420ms var(--ease-reveal),
+      scale 420ms var(--ease-reveal);
+  }
+
+  .label {
+    translate: 18px 0;
+    transition:
+      opacity 180ms ease-out,
+      translate 280ms var(--ease-reveal);
+  }
+
+  .preview:focus-visible .screenshot {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .preview:is(:focus-visible, :hover) .screenshot {
+    translate: 0 -1.5%;
+    scale: 1.045;
+  }
+}
+
+@keyframes develop {
+  from {
+    transform: translateY(36%) scale(0.9) rotate(2deg);
+    opacity: 0;
+  }
+}
