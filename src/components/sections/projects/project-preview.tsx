@@ -14,7 +14,8 @@ const palettes = {
 type Props = { project: Project; featured: boolean };
 
 export function ProjectPreview({ project, featured }: Props) {
-  const { image, title, imageHeight, imageAlt, palette, live } = project;
+  const { image, title, imageWidth = 1920, imageHeight, imageAlt, palette, live } =
+    project;
   const sizes = featured
     ? "(min-width: 1152px) 540px, (min-width: 1024px) 47vw, 80vw"
     : "(min-width: 1152px) 454px, (min-width: 768px) 39vw, 80vw";
@@ -30,7 +31,7 @@ export function ProjectPreview({ project, featured }: Props) {
         <Image
           src={image}
           alt={imageAlt}
-          width={1920}
+          width={imageWidth}
           height={imageHeight}
           sizes={sizes}
           className="h-auto w-[84%] rounded-lg shadow-[0_12px_30px_-8px_#0005] ring-1 ring-black/10 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.035] max-lg:max-w-[88svh] sm:rounded-xl"
@@ -71,7 +72,7 @@ export function ProjectPreview({ project, featured }: Props) {
           >
             <Image
               src={image}
-              width={1920}
+              width={imageWidth}
               height={imageHeight}
               alt={imageAlt}
               unoptimized
