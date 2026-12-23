@@ -62,9 +62,8 @@ export const projects = [
     title: "NAYA · Body Modified",
     description:
       "I layered oversized pink type over black-and-white photography to give this piercing studio concept a poster-like feel.",
-    image: "/projects/naya.webp",
-    imageWidth: 1333,
-    imageHeight: 911,
+    image: "/projects/naya-hero.webp",
+    imageHeight: 1008,
     imageAlt:
       "NAYA homepage with white and pink Body Modified lettering beside a monochrome piercing portrait",
     palette: "rose",
